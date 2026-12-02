@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>ExceptionHandlingDemo</RootNamespace>
+    <AssemblyName>ExceptionHandlingDemo</AssemblyName>
+    <ProjectGuid>{862693B6-69E0-489A-B0A2-B17082C149FD}</ProjectGuid>
+
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <WarningLevel>4</WarningLevel>
+    <FileAlignment>512</FileAlignment>
+
+    <!-- RunDemo.ps1 builds the web project to an isolated temporary folder and passes
+         -p:UseIsolatedVotingSystemDll=true so only that prebuilt DLL is referenced. -->
+    <STIVotingSystemDllPath Condition=" '$(STIVotingSystemDllPath)' == '' ">$(MSBuildThisFileDirectory)..\bin\STIVotingSystem.dll</STIVotingSystemDllPath>
+    <UseIsolatedVotingSystemDll Condition=" '$(UseIsolatedVotingSystemDll)' == '' ">false</UseIsolatedVotingSystemDll>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <Optimize>false</Optimize>
+    <DebugType>full</DebugType>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Web" />
+  </ItemGroup>
+
+  <ItemGroup Condition=" '$(UseIsolatedVotingSystemDll)' == 'true' ">
+    <Reference Include="STIVotingSystem">
+      <HintPath>$(STIVotingSystemDllPath)</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup Condition=" '$(UseIsolatedVotingSystemDll)' != 'true' ">
+    <ProjectReference Include="..\STIVotingSystem.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="README.md" />
+    <None Include="RunDemo.ps1" />
+  </ItemGroup>
+
+  <Target Name="CheckVotingSystemDll" BeforeTargets="ResolveReferences" Condition=" '$(UseIsolatedVotingSystemDll)' == 'true' ">
+    <Error Condition="!Exists('$(STIVotingSystemDllPath)')" Text="The existing STIVotingSystem DLL was not found at $(STIVotingSystemDllPath). Demo stopped. No production code will be built or changed automatically." />
+  </Target>
+
+</Project>

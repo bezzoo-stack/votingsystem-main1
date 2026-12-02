@@ -1,0 +1,56 @@
+/* Extracted from the implemented Manage Positions header, not a new design.
+   Keep these rules shared by all seven authenticated Admin pages. */
+.admin-portal .admin-layout { isolation: isolate; }
+.positions-topbar {
+    display: flex; align-items: center; gap: 16px; height: 73px;
+    margin: -20px -20px 0 -30px; padding: 8px 24px 0;
+    border-bottom: 1px solid #f1eef9;
+    box-shadow: 0 2px 5px rgba(23, 22, 57, .015);
+    /* Previously inherited from body.admin-manage-positions only. */
+    --position-tint: #f3f2ff;
+    position: relative;
+    color: #031326;
+}
+.positions-topbar::before {
+    /* Keep the original transparent header's paint order: the mobile sidebar
+       shadow must remain above this background, not be covered by it. This
+       supplies the Positions body color without recoloring other workspaces. */
+    content: ""; position: absolute; inset: 0; z-index: -1; background: #faf8ff;
+}
+.positions-topbar .position-icon {
+    display: inline-block; flex: 0 0 auto; width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px;
+}
+.positions-year {
+    display: inline-block; padding: 2px 8px; background: #ffdfaa; color: #2d210c;
+    border-radius: 2px; font: 500 11px/1.4 "Consolas", monospace;
+    letter-spacing: .03em;
+}
+.positions-topbar > .positions-year {
+    min-width: 148px; max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-family: var(--font-family); font-weight: 600;
+}
+.position-search { display: flex; align-items: center; gap: 8px; width: 289px; margin: 0; padding: 6px 10px; background: var(--position-tint); color: #484c55; }
+.position-search input { min-width: 0; min-height: 0; height: 18px; width: 100%; padding: 0; border: 0; border-radius: 0; outline: 0; background: transparent; color: inherit; font: 13px/1.4 var(--font-family); }
+.position-search:focus-within { outline: 2px solid #9aabd3; outline-offset: 2px; }
+.position-search input::placeholder { color: #484c55; opacity: 1; }
+.positions-tools { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+.position-tool { position: relative; display: inline-flex; padding: 0; border: 0; background: none; color: #484c55; cursor: pointer; }
+.position-tool .position-icon { width: 20px; height: 20px; }
+.admin-header-feedback { margin: 12px 0; color: #484c55; font: 13px/1.5 var(--font-family); }
+.admin-header-feedback[hidden], .admin-main [data-quick-search-hidden] { display: none !important; }
+@media (min-width: 768px) and (max-width: 1199px) {
+    .positions-tools { gap: 12px; }
+    .positions-topbar > .positions-year { max-width: 150px; }
+}
+@media (max-width: 767px) {
+    .positions-topbar { flex-wrap: wrap; gap: 12px; height: auto; margin: 0 0 20px; padding: 0 0 16px; }
+    .positions-topbar > .positions-year { max-width: calc(100% - 36px); }
+    .position-search { order: 3; width: 100%; }
+    .positions-tools { gap: 16px; }
+}
+@media print {
+    .positions-topbar, .admin-header-feedback { display: none !important; }
+    .admin-main [data-quick-search-hidden] { display: revert !important; }
+}

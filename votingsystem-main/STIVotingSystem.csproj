@@ -1,0 +1,190 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- ASP.NET Web Forms application targeting the full .NET Framework 4.8.
+         SDK-style project so C# Dev Kit / OmniSharp can load it. -->
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>STIVotingSystem</RootNamespace>
+    <AssemblyName>STIVotingSystem</AssemblyName>
+    <ProjectGuid>{EE647F53-AC29-4A0B-8C9B-C8BFD1E4D30B}</ProjectGuid>
+
+    <!-- Keep the original output location: the Web Forms runtime loads bin\STIVotingSystem.dll. -->
+    <OutputPath>bin\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+
+    <!-- Properties\AssemblyInfo.cs already declares the assembly attributes. -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+
+    <!-- Preserve the original IIS Express web-project settings. -->
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress>true</Use64BitIISExpress>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <FileAlignment>512</FileAlignment>
+    <DebugSymbols>true</DebugSymbols>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <Optimize>false</Optimize>
+    <DebugType>full</DebugType>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+
+  <!-- These folders are separate projects/tools/tests, not part of the web application assembly.
+       Excluding them keeps the SDK's default **\*.cs glob from compiling them into this project. -->
+  <ItemGroup>
+    <Compile Remove="ExceptionHandlingDemo\**\*.cs" />
+    <Compile Remove="Tests\**\*.cs" />
+    <Compile Remove="Database_Scripts\**\*.cs" />
+  </ItemGroup>
+
+  <!-- Web Forms / content files remain part of the project and are not compiled into the DLL. -->
+  <ItemGroup>
+    <Content Include="Content\Style.css" />
+    <Content Include="Content\shared-theme.css" />
+    <Content Include="Content\UIMotion.js" />
+    <Content Include="Content\LoginModal.js" />
+    <Content Include="Content\PartialVoting.js" />
+    <Content Include="Content\Admin.css" />
+    <Content Include="Content\AdminTheme.css" />
+    <Content Include="Content\AdminHeader.css" />
+    <Content Include="Content\Dashboard.css" />
+    <Content Include="Content\AdminHeader.js" />
+    <Content Include="Controls\AdminHeader.ascx" />
+    <Content Include="Content\ManageElections.css" />
+    <Content Include="Content\ElectionArchives.css" />
+    <Content Include="Content\ElectionArchiveDetails.js" />
+    <Content Include="Content\ManagePositions.css" />
+    <Content Include="Content\ManageStudents.css" />
+    <Content Include="Content\Results.css" />
+    <Content Include="Content\Results.js" />
+    <Content Include="Content\ManageCandidates.css" />
+    <Content Include="Content\ManageCandidates.js" />
+    <Content Include="Content\CandidateIcons.svg" />
+    <Content Include="Content\PositionIcons.svg" />
+    <Content Include="Database_Scripts\AddElectionArchiveDeletions.sql" />
+    <Content Include="Content\Fonts\InterVariable.woff2" />
+    <Content Include="Content\Fonts\Inter-LICENSE.txt" />
+    <Content Include="Content\Images\sti-logo.png" />
+    <Content Include="Controls\SiteHeader.ascx" />
+    <Content Include="Controls\WelcomeContent.ascx" />
+    <Content Include="Content\Images\sti-building-hd.png" />
+    <Content Include="Controls\AdminSidebar.ascx" />
+    <Content Include="ErrorPage.htm" />
+    <Content Include="Global.asax" />
+    <Content Include="Web.config" />
+    <Content Include="Default.aspx" />
+    <Content Include="Admin\Login.aspx" />
+    <Content Include="Admin\Dashboard.aspx" />
+    <Content Include="Admin\ManageElections.aspx" />
+    <Content Include="Admin\ManagePositions.aspx" />
+    <Content Include="Admin\ManageCandidates.aspx" />
+    <Content Include="Admin\ManageStudents.aspx" />
+    <Content Include="Admin\Results.aspx" />
+    <Content Include="Admin\ElectionArchives.aspx" />
+    <Content Include="Admin\Logout.aspx" />
+    <Content Include="Student\Login.aspx" />
+    <Content Include="Student\Information.aspx" />
+    <Content Include="Student\Dashboard.aspx" />
+    <Content Include="Student\Review.aspx" />
+    <Content Include="Student\Success.aspx" />
+    <Content Include="Student\Logout.aspx" />
+  </ItemGroup>
+
+  <!-- Keep the code-behind files nested under their pages in Solution Explorer. -->
+  <ItemGroup>
+    <Compile Update="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Update="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Update="Admin\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Update="Admin\Dashboard.aspx.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Update="Admin\ManageElections.aspx.cs">
+      <DependentUpon>ManageElections.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Update="Admin\ManagePositions.aspx.cs">
+      <DependentUpon>ManagePositions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Update="Admin\ManageCandidates.aspx.cs">
+      <DependentUpon>ManageCandidates.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Update="Admin\ManageStudents.aspx.cs">
+      <DependentUpon>ManageStudents.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Update="Admin\Results.aspx.cs">
+      <DependentUpon>Results.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Update="Admin\ElectionArchives.aspx.cs">
+      <DependentUpon>ElectionArchives.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Update="Admin\Logout.aspx.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Update="Student\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Update="Student\Information.aspx.cs">
+      <DependentUpon>Information.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Update="Student\Dashboard.aspx.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Update="Student\Review.aspx.cs">
+      <DependentUpon>Review.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Update="Student\Success.aspx.cs">
+      <DependentUpon>Success.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Update="Student\Logout.aspx.cs">
+      <DependentUpon>Logout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+  </ItemGroup>
+
+</Project>

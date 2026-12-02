@@ -1,0 +1,125 @@
+/* Reference-specific workspace. The shared STI sidebar and logo are unchanged. */
+/* Typography is shared in AdminTheme.css; reference geometry remains here. */
+body.admin-manage-positions {
+    --position-ink: #031326;
+    --position-navy: #0b2642;
+    --position-tint: #f3f2ff;
+    --page-background: #faf8ff;
+    color: var(--position-ink);
+}
+.admin-manage-positions .position-icon {
+    display: inline-block; flex: 0 0 auto; width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px;
+}
+.admin-manage-positions .admin-main > .positions-workspace { padding: 27px 16px 24px 10px; }
+.admin-manage-positions .positions-page-head { flex-wrap: nowrap; align-items: flex-end; gap: 20px; margin-bottom: 26px; }
+.admin-manage-positions .page-title { margin-bottom: 4px; }
+.admin-manage-positions .page-head-text { min-width: 0; flex: 1 1 auto; }
+.admin-manage-positions .page-actions { flex-shrink: 0; gap: 8px; padding-bottom: 0; }
+.admin-manage-positions .btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 40px; padding: 10px 16px; border: 0; border-radius: 2px; background: var(--position-navy); color: white; box-shadow: 0 1px 2px #0b26420a; white-space: nowrap; }
+.admin-manage-positions .btn:hover { background: #153a60; transform: none; }
+.admin-manage-positions .btn-secondary { background: #e4e7ff; color: var(--position-ink); }
+.admin-manage-positions .btn-secondary:hover { background: #d7dcfa; }
+.positions-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 16px; min-height: 140px; margin-bottom: 24px; }
+.position-metric { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; min-height: 124px; padding: 16px; background: white; border-radius: 2px; box-shadow: 0 1px 2px #191c4510; }
+.position-metric > div { min-width: 0; }
+.position-metric h2 { margin: 0 0 5px; }
+.position-metric strong { display: block; }
+.position-metric p { margin: 5px 0 0; }
+.metric-icon { display: flex; flex: 0 0 48px; align-items: center; justify-content: center; width: 48px; height: 48px; background: var(--position-tint); border-radius: 2px; }
+.metric-icon .position-icon { width: 25px; height: 25px; }
+.positions-columns { display: grid; grid-template-columns: minmax(0, 1fr) 299px; align-items: start; gap: 24px; }
+.positions-list { min-width: 0; }
+.positions-list-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 36px; margin-bottom: 16px; padding: 8px 16px; background: var(--position-tint); }
+.positions-list-head h2 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.positions-list-head h2 .position-icon { color: #484c55; }
+.positions-list-hint { margin-left: auto; }
+.position-card { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) 164px; gap: 16px; min-width: 0; min-height: 248px; margin-bottom: 16px; padding: 24px; background: white; border-radius: 2px; box-shadow: 0 1px 2px #191c4510; }
+.position-card:last-of-type { margin-bottom: 0; }
+.position-card:focus-within { outline: 2px solid #adb9df; outline-offset: 1px; }
+.position-number { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: start; width: 40px; height: 40px; background: var(--position-navy); border-radius: 1px; }
+.position-card-content { min-width: 0; }
+.position-card h3 { margin: 0 0 6px; }
+.position-inspect { display: block; width: 100%; padding: 0; background: none; color: inherit; border: 0; cursor: pointer; overflow-wrap: anywhere; }
+.position-inspect:focus-visible { outline: 2px solid #8e9cc5; outline-offset: 4px; }
+.position-ballot-status { display: inline-block; padding: 1px 8px; background: #dce2ff; border-radius: 1px; }
+.position-card:first-of-type .position-ballot-status { background: #d3e3ff; }
+.position-selections { display: flex; align-items: center; gap: 3px; margin: 6px 0 18px; }
+.selection-check { display: inline-flex; color: #926700; }
+.selection-check .position-icon { width: 13px; height: 13px; }
+.position-status-dot { margin-left: 18px; color: #c7c8d2; font-size: 18px; }
+.position-candidates { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; margin: 0 0 6px; }
+.position-candidates > .position-icon { color: #00a878; width: 16px; height: 16px; }
+.position-eligibility { display: flex; align-items: flex-start; gap: 4px; padding: 8px; background: var(--position-tint); border-radius: 2px; }
+.position-eligibility > .position-icon { margin-top: 1px; color: #484c55; }
+.position-eligibility span { display: block; }
+.position-eligibility p { margin: 0; }
+.position-card-actions { display: flex; align-items: flex-end; flex-direction: column; gap: 16px; padding-top: 4px; }
+.position-action { display: inline-flex; align-items: center; gap: 4px; padding: 0; white-space: nowrap; }
+.position-action .position-icon { width: 13px; height: 13px; }
+.position-action:hover { text-decoration: underline; text-underline-offset: 3px; }
+.position-inactive .position-number { background: #6b7687; }
+.position-inspector { min-width: 0; padding: 24px; background: white; border-radius: 2px; box-shadow: 0 1px 2px #191c4510; }
+.inspector-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding: 8px; background: #faf9ff; }
+.inspector-head h2 { display: flex; align-items: center; gap: 5px; margin: 0; }
+.inspector-head .position-icon { width: 16px; height: 21px; }
+.inspector-head > span { padding-right: 20px; }
+.position-inspector h3 { margin: 4px 0 8px; overflow-wrap: anywhere; }
+.inspector-description { margin: 0 0 16px; }
+.inspector-parameters { margin-bottom: 16px; padding: 16px; background: var(--position-tint); border-radius: 2px; }
+.inspector-parameters dl { display: grid; gap: 16px; margin: 3px 0 20px; }
+.inspector-parameters dl > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.inspector-parameters dd { margin: 0; }
+.inspector-status { padding: 3px 8px; background: var(--position-navy); border-radius: 1px; white-space: nowrap; }
+.inspector-parameters p { margin: 4px 0 0; }
+.admin-manage-positions .inspector-validate, .admin-manage-positions .inspector-print { width: 100%; padding: 8px; }
+.admin-manage-positions .inspector-print { min-height: 36px; margin-top: 4px; }
+.positions-empty { margin: 0; padding: 24px; background: white; color: #535766; }
+.positions-workspace [hidden] { display: none !important; }
+#positionValidation { margin: 16px 0 0; overflow-wrap: anywhere; }
+@media (min-width: 1450px) {
+    .positions-columns { grid-template-columns: minmax(0, 1fr) 320px; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+    .admin-manage-positions .positions-page-head { flex-wrap: wrap; }
+    .positions-metrics { grid-template-columns: minmax(0, 1fr); }
+    .positions-columns { grid-template-columns: minmax(0, 1fr); }
+    .position-inspector { max-width: none; }
+}
+@media (max-width: 767px) {
+    .admin-manage-positions .admin-main > .positions-workspace { padding: 0 0 20px; }
+    .admin-manage-positions .positions-page-head { flex-wrap: wrap; }
+    .positions-desktop-break { display: none; }
+    .admin-manage-positions .page-actions { flex-wrap: wrap; }
+    .admin-manage-positions .page-actions .btn { padding: 10px 12px; }
+    .positions-metrics { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .position-metric { position: relative; min-height: 145px; padding: 14px; align-items: flex-start; }
+    .position-metric h2 { min-height: 30px; max-width: 100%; }
+    .position-metric p { padding-right: 22px; }
+    .metric-icon { position: absolute; right: 10px; bottom: 14px; width: 28px; height: 28px; }
+    .metric-icon .position-icon { width: 20px; height: 20px; }
+    .positions-columns { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .positions-list-head { padding: 10px 12px; }
+    .positions-list-hint { margin-left: 0; }
+    .position-card { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 18px 14px; }
+    .position-number { width: 32px; height: 36px; }
+    .position-card-actions { grid-column: 2; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 12px 16px; }
+    .position-eligibility { margin-right: 0; }
+    .position-inspector { padding: 20px; }
+}
+@media print {
+    @page { margin: 15mm; }
+    body.admin-manage-positions { background: white; }
+    .admin-manage-positions .admin-sidebar, .positions-topbar, .admin-manage-positions .page-actions,
+    .position-card-actions, .position-inspector, #positionPageMessage, dialog { display: none !important; }
+    .admin-manage-positions .admin-layout { padding: 0; }
+    .admin-manage-positions .admin-main { margin: 0; }
+    .admin-manage-positions .admin-main > .positions-workspace { padding: 0; }
+    .positions-columns { display: block; }
+    .positions-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .position-card { break-inside: avoid; grid-template-columns: 40px minmax(0, 1fr); min-height: 0; border: 1px solid #ddd; }
+    .position-card[hidden] { display: grid !important; }
+    .position-metric { min-height: 100px; border: 1px solid #ddd; }
+    .metric-icon { display: none; }
+}

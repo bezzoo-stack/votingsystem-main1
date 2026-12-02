@@ -1,0 +1,392 @@
+/* Shared visual system for authenticated Admin Portal pages only.
+   Admin.css retains structural layout/navigation rules. Login and Student pages
+   neither load this stylesheet nor opt in to the admin-portal body class. */
+@font-face {
+    font-family: "Inter Elections";
+    src: url("Fonts/InterVariable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Keep workspace/sidebar alignment stable on both short and long admin pages. */
+html:has(body.admin-portal) { scrollbar-gutter: stable; }
+
+body.admin-portal {
+    --admin-navy: #08152D;
+    --admin-navy-hover: #172944;
+    --admin-lavender: #E5E3FA;
+    --admin-lavender-hover: #D9D6F4;
+    --admin-surface-tint: #F2F1FF;
+    --admin-gold: #F4B942;
+    --admin-green: #218838;
+    --admin-red: #B91C1C;
+    --admin-muted: #686877;
+    --admin-secondary-text: #535361;
+    --admin-border-color: #E9E6F0;
+    --admin-border-input: #D9D6E4;
+    --admin-separator: #EEECF4;
+    --admin-shadow: 0 2px 5px rgba(8, 21, 45, 0.06);
+    --admin-modal-shadow: 0 20px 70px rgba(8, 21, 45, 0.2);
+    --admin-radius: 9px;
+    --admin-control-radius: 5px;
+    --admin-space: 24px;
+    --font-family: "Inter Elections", Inter, "Segoe UI", Arial, sans-serif;
+    --font-body: 13px;
+    --font-label: 12px;
+    /* Typography sampled from the implemented Manage Positions workspace.
+       Inter is primary; Consolas is its existing metadata face, not a new font. */
+    --admin-type-ink: #031326;
+    --admin-type-muted: #484c55;
+    --admin-type-metric-label: #454951;
+    --admin-type-mono: "Consolas", monospace;
+    --page-background: #F6F4FA;
+    --navy-blue: var(--admin-navy);
+    --navy-sidebar: var(--admin-navy);
+    --primary-blue: var(--admin-navy);
+    --primary-blue-hover: var(--admin-navy-hover);
+    --admin-primary-blue: var(--admin-navy);
+    --border-input: var(--admin-border-input);
+    --text-color: var(--admin-navy);
+    --text-muted: var(--admin-muted);
+    --text-secondary: var(--admin-secondary-text);
+    --button-radius: var(--admin-control-radius);
+    --accent-gold: var(--admin-gold);
+    --shadow-focus: 0 0 0 3px rgba(8, 21, 45, 0.09);
+    --error-background: #FCE8E8;
+    --error-color: var(--admin-red);
+    --error-border: #FCE8E8;
+    --error-focus: 0 0 0 3px rgba(185, 28, 28, 0.14);
+    --success-background: #E3F5E8;
+    --success-color: #17682D;
+    --success-border: #E3F5E8;
+    --info-background: var(--admin-surface-tint);
+    --info-color: #4A4771;
+    --info-border: var(--admin-lavender);
+    --warning-background: #FFF3D5;
+    --warning-color: #745317;
+    --warning-border: #FFF3D5;
+    font-family: var(--font-family);
+    font-size: var(--font-body);
+    line-height: 1.5;
+    color: var(--admin-type-ink);
+    background: var(--page-background);
+    color-scheme: light;
+}
+
+/* One sidebar component, one theme; no page-specific sizing overrides. */
+.admin-portal .admin-sidebar { background: var(--admin-navy); }
+.admin-portal .admin-sidebar .pill-nav .pill { font-weight: 500; }
+.admin-portal .admin-sidebar .pill-nav .pill.active {
+    background: #1B2B46;
+    color: #FFFFFF;
+    box-shadow: inset 3px 0 0 var(--admin-gold);
+}
+.admin-portal .admin-sidebar .pill-nav .pill:hover:not(.active) { background: rgba(255, 255, 255, 0.09); }
+.admin-portal .admin-sidebar .pill-nav .pill:focus-visible { outline-color: var(--admin-lavender); }
+
+/* Outer cards are workspaces; each page keeps its own content arrangement. */
+.admin-portal .admin-main > .card,
+.admin-portal .elections-workspace {
+    min-width: 0;
+    margin: 0;
+    padding: 16px 12px 24px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+.admin-portal .page-head { gap: 16px; margin: 0 0 28px; padding: 0; border: 0; }
+.admin-portal .page-title {
+    margin: 0 0 5px;
+    color: var(--admin-type-ink);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0;
+}
+.admin-portal :is(.page-description, .elections-subtitle) {
+    margin: 0;
+    color: var(--admin-type-muted);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    letter-spacing: normal;
+}
+.admin-portal .page-actions { gap: 10px; }
+.admin-portal :is(.section-title, .admin-form-title, .election-records-heading h2, .dashboard-progress h2) {
+    margin: 28px 0 16px;
+    padding: 0;
+    color: var(--admin-navy);
+    border: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+}
+.admin-portal .admin-surface > .admin-form-title { margin: 0 0 20px; }
+.admin-portal .admin-surface,
+.admin-portal .admin-main .meta-box,
+.admin-portal .results-summary {
+    min-width: 0;
+    padding: var(--admin-space);
+    color: var(--admin-secondary-text);
+    background: #FFFFFF;
+    border: 1px solid var(--admin-border-color);
+    border-radius: var(--admin-radius);
+    box-shadow: var(--admin-shadow);
+    overflow-wrap: anywhere;
+}
+.admin-portal .admin-main .meta-box { line-height: 1.9; }
+.admin-portal .admin-main .meta-box strong { color: var(--admin-navy); font-weight: 500; }
+.admin-portal .admin-main .muted { color: var(--admin-type-muted); font-size: 13px; font-weight: 400; line-height: 18px; letter-spacing: normal; }
+.admin-portal .admin-main .section-gap { margin-top: 20px; }
+.admin-portal .page-eyebrow,
+.admin-portal .modal-eyebrow { color: var(--admin-type-muted); font-size: 10px; font-weight: 500; line-height: 15px; letter-spacing: 0.03em; }
+
+/* Buttons retain existing semantics, submit behavior and disabled states. */
+.admin-portal .btn {
+    --button-background: var(--admin-navy);
+    --button-hover-background: var(--admin-navy-hover);
+    --button-hover-shadow: none;
+    min-height: 38px;
+    padding: 9px 16px;
+    border-radius: var(--admin-control-radius);
+    font: 500 14px/1.4 var(--font-family);
+    letter-spacing: -0.01em;
+}
+.admin-portal .btn-secondary { --button-background: var(--admin-lavender); --button-hover-background: var(--admin-lavender-hover); color: var(--admin-navy); }
+.admin-portal .btn-success { --button-background: var(--admin-green); --button-hover-background: #196C2C; }
+.admin-portal .btn-danger { --button-background: var(--admin-red); --button-hover-background: #991B1B; }
+.admin-portal .btn-warning { --button-background: #FFF3D5; --button-hover-background: var(--admin-gold); color: #745317; }
+.admin-portal .form-actions { gap: 10px; }
+
+/* Existing forms, searches, dropdowns, date fields and validation. */
+.admin-portal :is(.field > label, .filter-field > label, .form-label) { color: #454553; font-size: 12px; font-weight: 500; }
+.admin-portal :is(.form-control, input[type="file"]) { min-height: 41px; padding: 9px 11px; border-radius: var(--admin-control-radius); font-size: 12px; }
+.admin-portal .admin-form-grid { gap: 18px 16px; }
+.admin-portal :is(.field-hint, .modal-help) { color: var(--admin-muted); font-size: 11px; line-height: 1.6; }
+.admin-portal .admin-main input[readonly] { color: var(--admin-muted); background: #FAF9FD; }
+.admin-portal .message,
+.admin-portal .validation-message { border-radius: 6px; font-size: 12px; }
+.admin-portal .admin-main .req { color: var(--admin-red); }
+.admin-portal .import-hint { color: var(--admin-secondary-text); background: #FAF9FD; border-color: var(--admin-border-color); border-radius: 6px; font-size: 12px; }
+
+/* Table scroll belongs to its wrapper, never to the document. */
+.admin-portal .admin-main .table-wrap { max-width: 100%; border-color: var(--admin-border-color); border-radius: var(--admin-radius); scrollbar-color: #D9D6E4 transparent; }
+.admin-portal .admin-main table.grid { min-width: 480px; font-size: 12px; }
+.admin-portal .admin-main table.grid th {
+    padding: 15px 12px;
+    color: var(--admin-secondary-text);
+    background: var(--admin-lavender);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.055em;
+}
+.admin-portal .admin-main table.grid td { padding: 15px 12px; color: var(--admin-secondary-text); border-bottom: 1px solid #F0EEF5; line-height: 1.55; }
+.admin-portal .admin-main table.grid tr:nth-child(even) td { background: #FFFFFF; }
+.admin-portal .admin-main table.grid tr:nth-child(odd) td { background: #FCFBFE; }
+.admin-portal .admin-main table.grid tr:hover td { background: #F6F4FC; }
+.admin-portal .admin-main table.grid td .btn { min-height: 30px; margin: 3px 3px 3px 0; padding: 6px 10px; font: 400 12px/16px var(--font-family); letter-spacing: normal; border-radius: 4px; }
+.admin-portal .admin-main table.grid a:not(.btn) { color: var(--admin-navy); text-underline-offset: 3px; }
+.admin-portal #gvCandidates { min-width: 960px; }
+.admin-portal #gvCandidates td:first-child { min-width: 42px; white-space: nowrap; }
+.admin-portal #gvCandidates td:nth-child(3) { min-width: 100px; }
+.admin-portal :is(#gvStudents, #gvArchives) { min-width: 900px; }
+.admin-portal #gvPositions td:nth-child(2),
+.admin-portal #gvStudents td:nth-child(2) { color: var(--admin-navy); font-weight: 500; }
+.admin-portal #gvStudents td:last-child { min-width: 140px; }
+.admin-portal.admin-results .admin-main table.grid { min-width: 0; }
+
+.admin-portal .admin-main .badge,
+.admin-portal .election-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    color: var(--admin-type-ink);
+    background: var(--admin-lavender);
+    border-radius: 4px;
+    box-shadow: none;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+.admin-portal .admin-main :is(.badge-open, .election-status-open) { color: #17682D; background: #E3F5E8; }
+.admin-portal .admin-main :is(.badge-upcoming, .badge-tie, .election-status-upcoming) { color: #745317; background: #FFF3D5; }
+.admin-portal .admin-main :is(.badge-closed, .election-status-closed) { color: var(--admin-red); background: #FCE8E8; }
+.admin-portal .admin-main :is(.badge-draft, .election-status-draft) { color: #62616C; background: #EEEDF2; }
+
+/* Shared ring/progress design: dashboard keeps its existing bound div bar. */
+.admin-portal .election-turnout { display: flex; align-items: center; gap: 16px; min-width: 0; padding: 16px; color: var(--admin-navy); background: var(--admin-surface-tint); border-radius: 5px; }
+.admin-portal .turnout-ring { position: relative; flex: 0 0 72px; width: 72px; height: 72px; }
+.admin-portal .turnout-ring svg { display: block; width: 100%; height: 100%; }
+.admin-portal .turnout-ring circle { fill: none; stroke-width: 6; }
+.admin-portal .turnout-ring-track { stroke: #DEDCF6; }
+.admin-portal .turnout-ring-value { stroke: var(--admin-gold); transform: rotate(-90deg); transform-origin: 38px 38px; }
+.admin-portal .turnout-percentage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--admin-navy); font-size: 16px; font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.admin-portal .admin-main .progress-track,
+.admin-portal .election-progress-bar { display: block; width: 100%; height: 7px; margin-top: 24px; overflow: hidden; background: var(--admin-lavender); border: 0; border-radius: 99px; }
+.admin-portal .admin-main .progress-fill { background: var(--admin-navy); border-radius: 99px; }
+.admin-portal .election-progress-bar { appearance: none; -webkit-appearance: none; color: var(--admin-navy); }
+.admin-portal .election-progress-bar::-webkit-progress-bar { background: var(--admin-lavender); border-radius: 99px; }
+.admin-portal .election-progress-bar::-webkit-progress-value { background: var(--admin-navy); border-radius: 99px; }
+.admin-portal .election-progress-bar::-moz-progress-bar { background: var(--admin-navy); border-radius: 99px; }
+
+/* All seven existing dashboard statistics remain visible. */
+.admin-portal .admin-dashboard .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.admin-portal .admin-dashboard .stat-box { grid-template-columns: 36px minmax(0, 1fr); gap: 3px 12px; min-height: 96px; padding: 16px; border: 1px solid var(--admin-border-color); border-radius: var(--admin-radius); box-shadow: var(--admin-shadow); }
+.admin-portal .admin-dashboard .stat-box::before { width: 36px; height: 36px; background-color: var(--admin-surface-tint); border-color: var(--admin-lavender); border-radius: 8px; }
+.admin-portal .admin-dashboard .stat-value { color: var(--admin-type-ink); font-size: 32px; font-weight: 700; line-height: 1.15; letter-spacing: -0.035em; font-variant-numeric: normal; }
+.admin-portal .admin-dashboard .stat-label { color: var(--admin-type-metric-label); font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: 0.04em; text-transform: uppercase; }
+.admin-portal .admin-dashboard .stat-box:hover { border-color: var(--admin-lavender-hover); box-shadow: var(--admin-shadow); }
+.admin-portal .dashboard-progress { margin-top: 28px; border-top: 4px solid var(--admin-gold); }
+.admin-portal .dashboard-progress-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.admin-portal .dashboard-progress-context { flex: 1 1 260px; min-width: 0; }
+.admin-portal .dashboard-progress h2 { margin: 0 0 10px; }
+.admin-portal .dashboard-current-election { margin: 0; color: var(--admin-secondary-text); overflow-wrap: anywhere; }
+.admin-portal .dashboard-current-election strong { display: block; margin-bottom: 4px; color: var(--admin-muted); font-size: 11px; font-weight: 500; }
+.admin-portal .dashboard-turnout-caption { color: var(--admin-secondary-text); font-size: 10px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+.admin-portal .dashboard-participation { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 22px 0 16px; padding-top: 18px; border-top: 1px solid var(--admin-separator); }
+.admin-portal .dashboard-participation dt { color: var(--admin-muted); font-size: 11px; line-height: 1.6; }
+.admin-portal .dashboard-participation dd { margin: 4px 0 0; color: var(--admin-navy); font-size: 21px; font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+
+/* Registration/import and election modals keep their original behavior. */
+.admin-portal .student-modal-overlay { background: rgba(8, 21, 45, 0.5); }
+.admin-portal .student-modal { color: var(--admin-navy); background: #FFFFFF; border-color: var(--admin-border-color); border-radius: 10px; box-shadow: var(--admin-modal-shadow); font: inherit; }
+.admin-portal .student-modal-head { align-items: center; padding: 20px 24px; border-color: var(--admin-separator); }
+.admin-portal .student-modal .modal-title { margin: 0; color: var(--admin-navy); font-size: 19px; font-weight: 600; letter-spacing: -0.025em; }
+.admin-portal .student-modal-body { padding: 24px; }
+.admin-portal .student-modal-close { color: var(--admin-navy); background: var(--admin-surface-tint); border-radius: 5px; }
+.admin-portal .student-modal-close:hover { background: var(--admin-lavender); }
+.admin-portal .student-modal-body .admin-form-grid { gap: 18px 16px; }
+.admin-portal .student-modal-foot { gap: 10px; padding: 16px 24px; background: #FAF9FD; border-color: var(--admin-separator); }
+
+/* Existing results/archives components, not new statistics or actions. */
+.admin-portal .position-block h3 { color: var(--admin-type-ink); font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: 0; border-color: var(--admin-gold); }
+.admin-portal :is(.vote-share-track, .summary-item, .summary-empty) { background: var(--admin-surface-tint); border-color: var(--admin-border-color); }
+.admin-portal :is(.summary-title, .summary-name, .summary-votes) { color: var(--admin-navy); font-weight: 600; }
+.admin-portal .summary-title::before { background-color: var(--admin-surface-tint); border-color: var(--admin-lavender); }
+.admin-portal .summary-position { color: var(--admin-secondary-text); font-size: 10px; font-weight: 500; letter-spacing: 0.055em; }
+.admin-portal :is(.summary-note, .summary-total, .summary-party, .summary-votes-unit, .summary-pct, .vote-share-pct) { color: var(--admin-muted); font-size: 11px; font-weight: 500; }
+.admin-portal .summary-tie { color: #745317; }
+
+@media (max-width: 1199px) {
+    .admin-portal .admin-dashboard .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+    .admin-portal .admin-dashboard .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+    .admin-portal .admin-main > .card,
+    .admin-portal .elections-workspace { padding: 8px 0 20px; }
+    .admin-portal .page-head { gap: 16px; margin-bottom: 22px; }
+    .admin-portal .page-title { font-size: 28px; }
+    .admin-portal .page-actions { flex-direction: row; width: 100%; justify-content: flex-start; }
+    .admin-portal .page-actions .btn { width: auto; }
+    .admin-portal .admin-surface,
+    .admin-portal .admin-main .meta-box,
+    .admin-portal .results-summary { padding: 20px; }
+    .admin-portal .dashboard-participation { gap: 12px; }
+    .admin-portal .student-modal-foot { flex-direction: row; }
+    .admin-portal .student-modal-foot .btn { width: auto; min-width: 100px; flex: 1 1 auto; }
+}
+
+/* Manage Positions typography, extracted verbatim by role. Geometry, colors
+   other than text, icons and interaction styles remain in ManagePositions.css.
+   Keeping the reference selectors here also preserves its specialized hierarchy. */
+.position-metric h2 { color: #454951; font-size: 11px; font-weight: 500; line-height: 1.4; text-transform: uppercase; letter-spacing: .04em; }
+.position-metric strong { font-size: 32px; font-weight: 700; line-height: 1.15; letter-spacing: -.035em; }
+.position-metric p { color: #484c55; font: 11px/1.5 "Consolas", monospace; }
+.position-metric .metric-gold { color: #8a5b00; }
+.position-metric .metric-green { color: #00a878; }
+.positions-list-head h2 { font-size: 14px; font-weight: 600; line-height: 20px; letter-spacing: -.025em; }
+.positions-list-hint { color: #484c55; font-size: 12px; }
+.position-number { color: white; font: 11px/1.2 "Consolas", monospace; }
+.position-number small { color: #adc2dc; font: 9px/1.3 var(--font-family); letter-spacing: .1em; }
+.position-card h3 { color: var(--position-ink); font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: 0; }
+.position-inspect { font: inherit; letter-spacing: inherit; text-align: left; }
+.position-ballot-status { color: var(--position-ink); font-size: 11px; font-weight: 600; line-height: 16px; letter-spacing: .03em; }
+.position-selections { color: #484c55; font-size: 13px; line-height: 20px; }
+.position-selections strong { color: var(--position-ink); font-weight: 600; }
+.position-candidates { color: #484c55; font-size: 13px; line-height: 20px; }
+.position-candidates strong { color: var(--position-ink); font-weight: 700; }
+.position-eligibility span { color: #484c55; font-size: 10px; font-weight: 500; line-height: 15px; letter-spacing: .03em; text-transform: uppercase; }
+.position-eligibility p { font-size: 13px; font-weight: 500; line-height: 18px; }
+.position-action { color: var(--position-ink); font-size: 12px; line-height: 16px; text-decoration: none; }
+.position-toggle { color: #d50000; }
+.inspector-head h2 { font-size: 14px; font-weight: 600; line-height: 21px; letter-spacing: -.025em; }
+.inspector-head > span { color: #484c55; font: 12px/16px "Consolas", monospace; }
+.inspector-head b { font-weight: 400; }
+.inspector-label { color: #484c55; font-size: 11px; font-weight: 500; line-height: 16px; letter-spacing: .03em; }
+.position-inspector > .inspector-label { text-transform: uppercase; }
+.position-inspector h3 { color: var(--position-ink); font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: 0; }
+.inspector-description { color: #484c55; font-size: 13px; line-height: 18px; }
+.inspector-parameters dt { color: #484c55; font-size: 11px; font-weight: 500; letter-spacing: .025em; }
+.inspector-parameters dd { font: 12px/16px "Consolas", monospace; text-align: right; }
+.inspector-status { color: white; font: 500 11px/16px var(--font-family); }
+.inspector-parameters p { font-size: 13px; font-weight: 500; line-height: 18px; }
+#positionValidation { font-size: 12px; color: #484c55; }
+
+/* Equivalent roles on the other Admin pages. Only typography is shared here;
+   existing backgrounds, status colors, borders, spacing and layout are retained. */
+.admin-portal .admin-main :is(.featured-election-title, .election-empty-state h2, .summary-name) {
+    color: var(--admin-type-ink); font: 700 20px/28px var(--font-family); letter-spacing: 0;
+}
+.admin-portal .admin-main :is(.summary-title, .summary-position) {
+    color: var(--admin-navy); font: 600 14px/20px var(--font-family); letter-spacing: -0.025em; text-transform: none;
+}
+.admin-portal .admin-main :is(.dashboard-current-election, .election-empty-state p, .election-period, .turnout-count span) {
+    color: var(--admin-type-muted); font: 400 13px/18px var(--font-family); letter-spacing: normal;
+}
+.admin-portal .admin-main :is(.dashboard-current-election strong, .dashboard-participation dt, .election-period dt, .turnout-details h3, .dashboard-turnout-caption) {
+    color: var(--admin-type-muted); font: 500 11px/16px var(--font-family); letter-spacing: 0.03em;
+}
+.admin-portal .admin-main :is(.dashboard-participation dd, .turnout-percentage, .summary-total, .summary-pct, .vote-share-pct) {
+    color: var(--admin-type-ink); font: 400 12px/16px var(--admin-type-mono); letter-spacing: normal;
+}
+.admin-portal .admin-main .turnout-count strong {
+    color: var(--admin-type-ink); font: 700 32px/1.15 var(--font-family); letter-spacing: -0.035em;
+}
+.admin-portal .admin-main .summary-votes {
+    color: var(--admin-type-ink); font: 700 20px/28px var(--font-family); letter-spacing: 0;
+}
+.admin-portal .admin-main :is(.turnout-caption, .eligibility-note, .summary-party, .summary-votes-unit) {
+    color: var(--admin-type-muted); font: 400 11px/1.5 var(--admin-type-mono); letter-spacing: normal;
+}
+.admin-portal .admin-main :is(.summary-note, .summary-empty, .summary-tie) {
+    font-family: var(--font-family); font-size: 12px; font-weight: 400; line-height: 18px; letter-spacing: normal;
+}
+.admin-portal .admin-main .featured-status { font-size: 11px; font-weight: 600; line-height: 16px; letter-spacing: 0.03em; }
+.admin-portal .admin-main table.grid td:nth-child(2) { font-size: 12px; letter-spacing: normal; }
+.admin-portal .admin-main :is(.field > label, .filter-field > label, .form-label) { font-family: var(--font-family); line-height: 18px; letter-spacing: normal; }
+.admin-portal .admin-main :is(.form-control, input[type="file"]) { font-family: var(--font-family); font-weight: 400; line-height: 18px; letter-spacing: normal; }
+.admin-portal :is(.message, .validation-message) { font-family: var(--font-family); font-weight: 400; line-height: 18px; letter-spacing: normal; }
+.admin-portal .student-modal .modal-title { font-family: var(--font-family); line-height: 1.3; }
+.admin-portal .student-modal .archive-delete-note { color: var(--admin-muted); font: 400 12px/18px var(--font-family); letter-spacing: normal; }
+.admin-portal .page-actions .btn,
+.admin-portal .page-head > .btn { font-size: 14px; }
+@media (max-width: 767px) {
+    .admin-portal .page-actions .btn,
+    .admin-portal .page-head > .btn { font-size: 12px; }
+    .position-metric h2, .admin-portal .admin-dashboard .stat-label { font-size: 10px; }
+    .position-metric strong, .admin-portal .admin-dashboard .stat-value, .admin-portal .admin-main .turnout-count strong { font-size: 28px; }
+    .position-card h3, .admin-portal .position-block h3 { font-size: 18px; line-height: 25px; }
+    .position-action { font-size: 11px; }
+    .admin-portal .admin-main table.grid td .btn { font-size: 11px; }
+}
+@media (max-width: 600px) {
+    .admin-portal .student-modal-head { padding: 16px 18px; }
+    .admin-portal .student-modal-body { padding: 20px 18px; }
+    .admin-portal .student-modal-foot { padding: 14px 18px; }
+    .admin-portal .dashboard-participation { grid-template-columns: minmax(0, 1fr); }
+    .admin-portal .dashboard-participation > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .admin-portal .dashboard-participation dd { margin: 0; }
+}
+@media (max-width: 420px) {
+    .admin-portal .admin-dashboard .stat-grid { grid-template-columns: minmax(0, 1fr); }
+}

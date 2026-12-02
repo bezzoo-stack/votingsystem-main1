@@ -1,0 +1,27 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "STIVotingSystem", "STIVotingSystem.csproj", "{EE647F53-AC29-4A0B-8C9B-C8BFD1E4D30B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExceptionHandlingDemo", "ExceptionHandlingDemo\ExceptionHandlingDemo.csproj", "{862693B6-69E0-489A-B0A2-B17082C149FD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EE647F53-AC29-4A0B-8C9B-C8BFD1E4D30B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EE647F53-AC29-4A0B-8C9B-C8BFD1E4D30B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EE647F53-AC29-4A0B-8C9B-C8BFD1E4D30B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EE647F53-AC29-4A0B-8C9B-C8BFD1E4D30B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{862693B6-69E0-489A-B0A2-B17082C149FD}.Debug|Any CPU.ActiveCfg = Debug|AnyCPU
+		{862693B6-69E0-489A-B0A2-B17082C149FD}.Debug|Any CPU.Build.0 = Debug|AnyCPU
+		{862693B6-69E0-489A-B0A2-B17082C149FD}.Release|Any CPU.ActiveCfg = Release|AnyCPU
+		{862693B6-69E0-489A-B0A2-B17082C149FD}.Release|Any CPU.Build.0 = Release|AnyCPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

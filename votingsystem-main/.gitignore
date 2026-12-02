@@ -1,0 +1,44 @@
+# Local IDE state and user-specific project settings
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Generated .NET build output
+[Bb]in/
+[Oo]bj/
+[Pp]ackages/
+TestResults/
+*.cache
+
+# Local backups, runtime logs, uploads and database files
+/Backups/
+/App_Data/
+/Uploads/
+*.log
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+*.7z
+
+# Local credentials and certificates
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+*.pubxml.user
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store

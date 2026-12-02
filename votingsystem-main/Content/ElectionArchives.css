@@ -1,0 +1,75 @@
+/* Archive actions and confirmation only; shared styling stays in AdminTheme.css. */
+.admin-election-archives .archive-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 175px; }
+.admin-election-archives .archive-delete-button {
+    --button-background: #FCE8E8;
+    --button-hover-background: #F6D5D5;
+    color: var(--admin-red, #B91C1C);
+}
+.admin-election-archives a.archive-delete-button::before {
+    content: "";
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+    margin-right: 5px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6m4-6v6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6m4-6v6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+body.admin-election-archives.archive-delete-modal-open { overflow: hidden; }
+.admin-election-archives .archive-delete-modal {
+    width: calc(100% - 32px);
+    max-width: 520px;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+}
+.admin-election-archives .archive-delete-modal:not([open]) { display: none; }
+.admin-election-archives .archive-delete-modal::backdrop { background: rgba(8, 21, 45, 0.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.admin-election-archives .archive-delete-modal p { margin: 0; overflow-wrap: anywhere; }
+.admin-election-archives .archive-delete-modal .archive-delete-note { margin-top: 12px; }
+
+/* Details opt into the unchanged Results.css only after a valid archive loads.
+   The archive list/actions/dialog above retain their original appearance. */
+.admin-election-archives #pnlDetails .archive-readonly { display: flex; align-items: center; gap: 6px; }
+/* Archives retain two-decimal historical turnout. Let longer values/labels wrap
+   on narrow four-card rows without overlapping the gold bar or shrinking type. */
+.admin-election-archives #pnlDetails .result-stat {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(42px, auto) minmax(37px, auto) auto;
+}
+.admin-election-archives #pnlDetails .result-stat-head,
+.admin-election-archives #pnlDetails .result-stat-head h2 { min-width: 0; overflow-wrap: anywhere; }
+.admin-election-archives #pnlDetails .result-stat > strong { min-width: 0; }
+.admin-election-archives #pnlDetails .result-turnout-track { min-width: 0; width: 100%; }
+.admin-election-archives #pnlDetails .archive-information {
+    margin: 0 0 20px; padding: 16px; background: #fff; border: 0;
+    border-radius: 8px; box-shadow: 0 1px 2px #191c4510;
+}
+.admin-election-archives #pnlDetails .archive-information > h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+.admin-election-archives #pnlDetails .archive-information-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.admin-election-archives #pnlDetails .archive-info-item { min-width: 0; padding: 12px; background: #f2f3ff; border-radius: 2px; }
+.admin-election-archives #pnlDetails .archive-info-item dt { display: flex; align-items: flex-start; gap: 6px; }
+.admin-election-archives #pnlDetails .archive-info-item dd { margin: 8px 0 0; color: var(--admin-type-ink); overflow-wrap: anywhere; }
+.admin-election-archives #pnlDetails .archive-info-item small { display: block; margin-top: 4px; color: var(--admin-type-muted); }
+.admin-election-archives #pnlDetails .archive-period > span,
+.admin-election-archives #pnlDetails .archive-info-reason { display: block; }
+.admin-election-archives #pnlDetails .archive-info-reason { margin-top: 4px; }
+.admin-election-archives #pnlDetails .archive-status-transition { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+/* Keep the original bound GridView, rendering one compact candidate card/cell. */
+.admin-election-archives #pnlDetails .archive-result-cards { display: block; width: 100%; margin: 0; padding: 0; border: 0; border-spacing: 0; }
+.admin-election-archives #pnlDetails .archive-result-cards > tbody { display: grid; gap: 12px; }
+.admin-election-archives #pnlDetails .archive-result-cards > tbody > tr,
+.admin-election-archives #pnlDetails .archive-result-cards > tbody > tr > td { display: block; min-width: 0; padding: 0; border: 0; background: none; }
+@media (max-width: 1199px) {
+    .admin-election-archives #pnlDetails .archive-information-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+    /* Keep four equal cards on desktop; use the existing two-column Results
+       arrangement earlier on tablets to preserve long labels and precision. */
+    .admin-election-archives #pnlDetails .results-statistics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .admin-election-archives #pnlDetails .archive-information { padding: 14px; }
+    .admin-election-archives #pnlDetails .archive-information-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}

@@ -1,0 +1,144 @@
+/* Dashboard reference geometry/colors. Metric sizes are compacted locally;
+   font families, weights, line heights and tracking retain shared typography. */
+.admin-dashboard-page .dashboard-welcome.page-head {
+    align-items: center; justify-content: flex-start; gap: 16px;
+    margin: 8px 0 24px; padding: 24px; background: #fff; border: 0;
+    border-radius: 8px; box-shadow: 0 1px 2px #191c4510;
+}
+.admin-dashboard-page .dashboard-welcome-text { min-width: 0; }
+.admin-dashboard-page .dashboard-live-tally-action { flex: 0 0 auto; margin-left: auto; align-self: center; }
+.admin-dashboard-page .dashboard-live-tally { gap: 8px; white-space: nowrap; }
+.admin-dashboard-page .dashboard-live-tally .dashboard-icon { width: 16px; height: 16px; }
+.admin-dashboard-page .dashboard-welcome-icon {
+    display: flex; flex: 0 0 48px; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 8px; color: #feb320; background: #000f22;
+}
+.admin-dashboard-page .dashboard-icon {
+    display: block; width: 26px; height: 26px; fill: none; stroke: currentColor;
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.admin-dashboard-page .admin-dashboard .stat-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 16px; }
+.admin-dashboard-page .admin-dashboard .stat-box {
+    position: relative; grid-column: span 3; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(max-content, 1fr) auto; align-content: start; align-items: start;
+    gap: 4px 0; min-height: 96px; padding: 12px; background: #fff; border: 0;
+    border-radius: 8px; box-shadow: 0 1px 2px #191c4510; overflow: hidden;
+}
+.admin-dashboard-page .admin-dashboard .stat-box:nth-child(n+5) { grid-column: span 4; }
+.admin-dashboard-page .admin-dashboard .stat-box::after {
+    content: ""; position: absolute; top: 0; right: 0; width: 56px; height: 56px;
+    background: #f2f3ff; border-radius: 0 8px 0 8px; pointer-events: none;
+}
+/* Retain the original seven outline icon images; reposition, don't replace. */
+.admin-dashboard-page .admin-dashboard .stat-box::before {
+    position: absolute; top: 12px; right: 12px; z-index: 1;
+    grid-column: auto; grid-row: auto; align-self: auto;
+    width: 24px; height: 24px; background-color: #e2e7ff;
+    background-size: 16px 16px; border: 0; border-radius: 3px;
+}
+.admin-dashboard-page .admin-dashboard .stat-label {
+    position: relative; z-index: 1; grid-column: 1; grid-row: 1;
+    min-height: 32px; padding-right: 32px; font-size: 10px; overflow-wrap: anywhere;
+}
+.admin-dashboard-page .admin-dashboard .stat-value {
+    position: relative; z-index: 1; grid-column: 1; grid-row: 2; font-size: 28px; overflow-wrap: anywhere;
+}
+.admin-dashboard-page .admin-dashboard .stat-box:hover { border: 0; box-shadow: 0 1px 2px #191c4510; }
+.admin-dashboard-page .dashboard-overview-grid { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 7fr); gap: 24px; align-items: stretch; margin-top: 24px; }
+.admin-dashboard-page .dashboard-overview-grid > section { min-width: 0; }
+.admin-dashboard-page .admin-main .dashboard-progress,
+.admin-dashboard-page .admin-main .dashboard-latest {
+    margin: 0; padding: 24px; background: #fff; border: 0;
+    border-radius: 8px; box-shadow: 0 1px 2px #191c4510;
+}
+.admin-dashboard-page .dashboard-progress-head { flex-wrap: nowrap; gap: 16px; align-items: flex-start; }
+.admin-dashboard-page .dashboard-progress-context { flex: 1 1 auto; }
+.admin-dashboard-page .dashboard-progress h2 { margin-bottom: 12px; }
+.admin-dashboard-page .admin-main .dashboard-progress { margin-top: 24px; padding-bottom: 20px; }
+.admin-dashboard-page .dashboard-progress-status { margin-top: 8px; }
+.admin-dashboard-page .election-turnout { flex: 0 0 auto; flex-direction: column; gap: 8px; padding: 12px; background: #f2f3ff; border-radius: 4px; }
+.admin-dashboard-page .turnout-ring-track { stroke: #e2e7ff; }
+.admin-dashboard-page .turnout-ring-value { stroke: #feb320; }
+.admin-dashboard-page .dashboard-participation { gap: 12px; margin: 16px 0 12px; padding: 0; border: 0; }
+.admin-dashboard-page .dashboard-participation > div { min-width: 0; padding: 12px; background: #f2f3ff; border-radius: 2px; }
+.admin-dashboard-page .dashboard-participation dt { overflow-wrap: anywhere; }
+.admin-dashboard-page .dashboard-participation dd { margin-top: 8px; }
+.admin-dashboard-page .dashboard-progress > .muted { margin: 0; }
+.admin-dashboard-page .admin-main .dashboard-progress .progress-track { height: 8px; margin-top: 16px; background: #e2e7ff; }
+.admin-dashboard-page .admin-main .dashboard-progress .progress-fill { background: #feb320; }
+.admin-dashboard-page .dashboard-latest > .section-title { margin: 0 0 12px; }
+.admin-dashboard-page .dashboard-latest-item { padding: 8px 12px; background: #f2f3ff; border-radius: 2px; overflow-wrap: anywhere; }
+.admin-dashboard-page .dashboard-latest-item + .dashboard-latest-item { margin-top: 8px; }
+.admin-dashboard-page .admin-main .dashboard-latest strong { display: block; min-width: 0; }
+.admin-dashboard-page [hidden] { display: none !important; }
+@media (max-width: 1199px) {
+    .admin-dashboard-page .admin-dashboard .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .admin-dashboard-page .admin-dashboard .stat-box,
+    .admin-dashboard-page .admin-dashboard .stat-box:nth-child(n+5) { grid-column: auto; }
+    .admin-dashboard-page .admin-dashboard .stat-box:last-child { grid-column: 1 / -1; }
+    .admin-dashboard-page .dashboard-overview-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 899px) {
+    .admin-dashboard-page .admin-dashboard .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+    .admin-dashboard-page .dashboard-welcome.page-head { margin-top: 0; padding: 18px; gap: 12px; }
+    .admin-dashboard-page .admin-dashboard .stat-box { min-height: 88px; padding: 10px 12px; }
+    .admin-dashboard-page .admin-dashboard .stat-label { min-height: 28px; }
+    .admin-dashboard-page .admin-dashboard .stat-value { font-size: 24px; }
+    .admin-dashboard-page .admin-dashboard .stat-box::before { top: 10px; }
+    .admin-dashboard-page .admin-dashboard .stat-box::after { width: 48px; height: 48px; }
+    .admin-dashboard-page .admin-main .dashboard-progress,
+    .admin-dashboard-page .admin-main .dashboard-latest { padding: 18px; }
+    .admin-dashboard-page .dashboard-overview-grid,
+    .admin-dashboard-page .admin-main .dashboard-progress { margin-top: 16px; }
+    .admin-dashboard-page .dashboard-progress-head { flex-wrap: wrap; }
+    .admin-dashboard-page .election-turnout { flex-direction: row; }
+}
+@media (max-width: 600px) {
+    .admin-dashboard-page .dashboard-participation > div { gap: 12px; }
+    .admin-dashboard-page .dashboard-participation dd { margin-top: 0; }
+}
+@media (max-width: 420px) {
+    .admin-dashboard-page .admin-dashboard .stat-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .admin-dashboard-page .admin-dashboard .stat-box { min-height: 80px; padding-top: 8px; padding-bottom: 8px; }
+    .admin-dashboard-page .admin-dashboard .stat-box::before { top: 8px; }
+    .admin-dashboard-page .dashboard-welcome-icon { width: 40px; height: 40px; flex-basis: 40px; }
+}
+
+/* Academic-unit reference: white card, right-aligned ratios/percent,
+   compact program rows and navy/gold fills on soft lavender. Typography reuses
+   existing section-title, position-selections and metadata roles unchanged. */
+.admin-dashboard-page .admin-main .dashboard-academic-turnout {
+    width: 100%; box-sizing: border-box; margin: 0; padding: 24px;
+    background: #fff; border: 0; border-radius: 8px; box-shadow: 0 1px 2px #191c4510;
+}
+.admin-dashboard-page .academic-turnout-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.admin-dashboard-page .academic-turnout-head > h2 { margin: 0; }
+.admin-dashboard-page .academic-turnout-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.admin-dashboard-page .academic-turnout-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.admin-dashboard-page .academic-turnout-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+.admin-dashboard-page .academic-turnout-legend .academic-unit-navy { background: #000f22; }
+.admin-dashboard-page .academic-turnout-legend .academic-unit-gold { background: #feb320; }
+.admin-dashboard-page .academic-turnout-source { margin: 0 0 12px; }
+.admin-dashboard-page .academic-unit-list { display: grid; gap: 20px; }
+.admin-dashboard-page .academic-unit-list:empty { display: none; }
+.admin-dashboard-page .academic-unit-heading { display: grid; grid-template-columns: minmax(60px, max-content) minmax(0, 1fr) auto 64px; align-items: center; gap: 12px; margin: 0 0 6px; }
+.admin-dashboard-page .admin-main .academic-unit-heading .academic-program-code { grid-column: 1; display: block; min-width: 0; overflow-wrap: anywhere; }
+.admin-dashboard-page .academic-program-name { grid-column: 2; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.admin-dashboard-page .academic-program-name-only { grid-column: 1 / span 2; }
+.admin-dashboard-page .academic-unit-counts { grid-column: 3; white-space: nowrap; }
+.admin-dashboard-page .admin-main .academic-unit-heading .academic-unit-percent { grid-column: 4; min-width: 0; text-align: right; }
+.admin-dashboard-page .academic-unit-track { height: 10px; overflow: hidden; border-radius: 99px; background: #e2e7ff; }
+.admin-dashboard-page .academic-unit-track > span { display: block; height: 100%; border-radius: inherit; }
+.admin-dashboard-page .academic-unit-navy .academic-unit-track > span { background: #000f22; }
+.admin-dashboard-page .academic-unit-gold .academic-unit-track > span { background: #feb320; }
+@media (max-width: 767px) {
+    .admin-dashboard-page .admin-main .dashboard-academic-turnout { padding: 18px; }
+    .admin-dashboard-page .academic-unit-heading { grid-template-columns: minmax(0, 1fr) auto 60px; gap: 8px; }
+    .admin-dashboard-page .academic-program-name,
+    .admin-dashboard-page .academic-program-name-only { grid-column: 1 / -1; grid-row: 1; }
+    .admin-dashboard-page .academic-program-code { grid-column: 1; grid-row: 2; }
+    .admin-dashboard-page .academic-unit-counts { grid-column: 2; grid-row: 2; }
+    .admin-dashboard-page .admin-main .academic-unit-heading .academic-unit-percent { grid-column: 3; grid-row: 2; }
+}

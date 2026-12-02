@@ -1,0 +1,114 @@
+/* Election-specific layout only. Shared tokens/components live in AdminTheme.css. */
+body.admin-manage-elections {
+    --elections-lavender: var(--admin-lavender);
+    --elections-muted: var(--admin-muted);
+    --elections-gold: var(--admin-gold);
+}
+.admin-manage-elections .elections-heading { min-width: 0; }
+
+.admin-manage-elections .featured-election {
+    position: relative;
+    min-width: 0;
+    margin-bottom: 32px;
+    padding: 28px 30px 18px;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E9E6F0;
+    border-top: 4px solid var(--elections-gold);
+    border-radius: 9px;
+    box-shadow: 0 2px 5px rgba(8, 21, 45, 0.06);
+}
+.admin-manage-elections .featured-election-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 300px);
+    align-items: start;
+    gap: 24px;
+}
+.admin-manage-elections .featured-election-details { min-width: 0; }
+.admin-manage-elections .featured-election-title {
+    margin: 12px 0 16px;
+    overflow-wrap: anywhere;
+}
+.admin-manage-elections .election-period {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 0;
+}
+.admin-manage-elections .election-period dt {
+    margin-bottom: 3px;
+    text-transform: uppercase;
+}
+.admin-manage-elections .election-period dd { margin: 0; }
+.admin-manage-elections .turnout-details { min-width: 0; }
+.admin-manage-elections .turnout-details h3 {
+    margin: 0 0 3px;
+    text-transform: uppercase;
+}
+.admin-manage-elections .turnout-count { margin: 0; white-space: normal; }
+.admin-manage-elections .turnout-caption {
+    margin: 2px 0 0;
+}
+.admin-manage-elections .eligibility-note { margin: 8px 0 0; }
+.admin-manage-elections .election-empty-state { display: flex; align-items: center; gap: 16px; padding: 8px 0 16px; }
+.admin-manage-elections .election-empty-icon {
+    display: flex;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: #F2F1FF;
+    border-radius: 10px;
+}
+.admin-manage-elections .election-empty-icon svg { width: 25px; height: 25px; }
+.admin-manage-elections .election-empty-state h2 { margin: 0 0 4px; }
+.admin-manage-elections .election-empty-state p { margin: 0; }
+
+.admin-manage-elections .election-records-heading { margin-bottom: 18px; }
+.admin-manage-elections .election-records-heading h2 { margin: 0 0 5px; }
+.admin-manage-elections .admin-main .table-wrap {
+    margin-top: 0;
+    border-color: #E9E6F0;
+    border-radius: 9px;
+}
+.admin-manage-elections .admin-main table.grid { min-width: 800px; }
+.admin-manage-elections .admin-main table.grid td:nth-child(2) {
+    min-width: 155px;
+    max-width: 260px;
+    color: #08152D;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+.admin-manage-elections .admin-main table.grid td:nth-child(3),
+.admin-manage-elections .admin-main table.grid td:nth-child(4) { min-width: 100px; font-variant-numeric: tabular-nums; }
+.admin-manage-elections .admin-main table.grid td:nth-child(5) { white-space: nowrap; }
+.admin-manage-elections .admin-main table.grid td:last-child { min-width: 190px; }
+.admin-manage-elections .featured-status { padding: 3px 9px; }
+.admin-manage-elections .featured-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #218838; }
+.admin-manage-elections .admin-main .election-list-note { margin: 14px 0 0; }
+
+body.admin-manage-elections.election-modal-open { overflow: hidden; }
+.admin-manage-elections .election-modal {
+    width: calc(100% - 32px);
+    max-width: 580px;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+}
+.admin-manage-elections .election-modal:not([open]) { display: none; }
+.admin-manage-elections .election-modal::backdrop { background: rgba(8, 21, 45, 0.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.admin-manage-elections .election-modal .admin-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 1099px) {
+    .admin-manage-elections .featured-election-content { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .admin-manage-elections .election-turnout { max-width: 330px; }
+}
+@media (max-width: 767px) {
+    .admin-manage-elections .featured-election { padding: 22px 20px 16px; margin-bottom: 26px; }
+    .admin-manage-elections .election-turnout { max-width: none; }
+}
+@media (max-width: 600px) {
+    .admin-manage-elections .election-modal .admin-form-grid { grid-template-columns: minmax(0, 1fr); }
+}

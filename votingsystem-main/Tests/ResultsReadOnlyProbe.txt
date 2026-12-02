@@ -1,0 +1,113 @@
+<%@ Page Language="C#" %>
+<%@ Import Namespace="STIVotingSystem.Classes" %>
+<%@ Import Namespace="System.Data" %>
+<%@ Import Namespace="System.Reflection" %>
+<%@ Import Namespace="System.Collections.Generic" %>
+<script runat="server">
+void Check(bool condition, string label) { if(!condition) throw new System.Exception(label); }
+void CheckPresentationEdges() {
+    var type=typeof(STIVotingSystem.Admin.Results);
+    var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+    var page=new STIVotingSystem.Admin.Results();
+    foreach(var field in type.GetFields(flags)) {
+        if(field.FieldType==typeof(System.Web.UI.WebControls.Label)) field.SetValue(page,new System.Web.UI.WebControls.Label());
+        if(field.FieldType==typeof(System.Web.UI.WebControls.Panel)) field.SetValue(page,new System.Web.UI.WebControls.Panel());
+        if(field.FieldType==typeof(System.Web.UI.WebControls.Repeater)) field.SetValue(page,new System.Web.UI.WebControls.Repeater());
+        if(field.FieldType==typeof(System.Web.UI.WebControls.DropDownList)) field.SetValue(page,new System.Web.UI.WebControls.DropDownList());
+    }
+    DataTable rows=new DataTable();
+    rows.Columns.Add("PositionID",typeof(int)); rows.Columns.Add("PositionName",typeof(string));
+    rows.Columns.Add("CandidateID",typeof(int)); rows.Columns.Add("CandidateName",typeof(string));
+    rows.Columns.Add("PartyName",typeof(string)); rows.Columns.Add("VoteCount",typeof(int));
+    // In-memory only: tie, zero votes, and selection totals greater than ballots.
+    rows.Rows.Add(901,"Tied position",901,"Alpha One","Group",4);
+    rows.Rows.Add(901,"Tied position",902,"Beta Two","Group",4);
+    rows.Rows.Add(902,"Zero position",903,"Zero Votes","",0);
+    rows.Rows.Add(903,"Multiple selection",904,"Top Choice","Group",3);
+    rows.Rows.Add(903,"Multiple selection",905,"Next Choice","Group",2);
+    type.GetMethod("GroupResultsByPosition",flags).Invoke(page,new object[]{rows});
+    var labels=(Dictionary<int,string>)type.GetField("_candidateLabels",flags).GetValue(page);
+    foreach(string status in new[]{"Open","Closed"}) {
+        labels.Clear();
+        type.GetMethod("BuildSummary",flags).Invoke(page,new object[]{status,3});
+        Check(labels[901]==(status=="Closed"?"Tie":"Tied lead") && labels[902]==labels[901],"Tied leaders must not become unique winners");
+        Check(!labels.ContainsKey(903),"Zero votes must not produce a leader");
+        Check(labels[904]==(status=="Closed"?"Winner":"Leading") && !labels.ContainsKey(905),"Existing top-vote rule preserved; MaxVotes is selections, not a new seat-awarding rule");
+    }
+    var subset=rows.Clone(); subset.ImportRow(rows.Rows[3]); subset.ImportRow(rows.Rows[4]);
+    type.GetMethod("AddCandidatePresentation",flags).Invoke(page,new object[]{subset});
+    Check((string)subset.Rows[0]["PercentText"]=="60.0" && (string)subset.Rows[1]["PercentText"]=="40.0","Multi-selection percentages must use position votes, not ballots");
+    Check((string)subset.Rows[0]["Initials"]=="TC" && (string)subset.Rows[0]["PhotoUrl"]=="","Initials fallback");
+    var empty=rows.Clone(); empty.ImportRow(rows.Rows[2]);
+    type.GetMethod("AddCandidatePresentation",flags).Invoke(page,new object[]{empty});
+    Check((string)empty.Rows[0]["PercentText"]=="0.0" && (string)empty.Rows[0]["HighlightClass"]=="","Zero-vote card must not be highlighted");
+    Check((string)type.GetMethod("ResultPhotoUrl",flags).Invoke(page,new object[]{"https://example.com/photo.png"})=="","Remote photos rejected");
+    Check((string)type.GetMethod("ResultPhotoUrl",flags).Invoke(page,new object[]{"~/Uploads/../Web.config"})=="","Traversal rejected");
+    // A second in-memory election's result groups must replace, not append to,
+    // the previous election. Do not restore a soft-deleted historical election.
+    var next=rows.Clone(); next.Rows.Add(999,"Another election position",999,"Another Person","",1);
+    type.GetMethod("GroupResultsByPosition",flags).Invoke(page,new object[]{next});
+    var groups=(Dictionary<int,List<DataRow>>)type.GetField("_resultsByPosition",flags).GetValue(page);
+    Check(groups.Count==1 && groups.ContainsKey(999) && !groups.ContainsKey(901),"Election switching must clear old result groups");
+    // Missing cutoff has no historical participation denominator, even if today's
+    // registry has students. This synthetic ID exists only in process memory.
+    type.GetMethod("BindParticipation",flags).Invoke(page,new object[]{new Election {ElectionID=int.MaxValue,StartDateTime=System.DateTime.Today,EndDateTime=System.DateTime.Today},0});
+    Check((string)type.GetProperty("EligibleText",flags).GetValue(page,null)=="Unavailable"
+        && (string)type.GetProperty("TurnoutText",flags).GetValue(page,null)=="Unavailable"
+        && (string)type.GetProperty("NotVotedText",flags).GetValue(page,null)=="Unavailable","Missing captured eligibility must remain unavailable");
+    var dropdown=(System.Web.UI.WebControls.DropDownList)type.GetField("ddlElection",flags).GetValue(page);
+    var panel=(System.Web.UI.WebControls.Panel)type.GetField("pnlResults",flags).GetValue(page);
+    var message=(System.Web.UI.WebControls.Label)type.GetField("lblMessage",flags).GetValue(page);
+    foreach(DataRow hidden in DatabaseHelper.GetDataTable("SELECT ElectionID FROM dbo.Elections").Rows) {
+        int id=(int)hidden["ElectionID"]; if(ElectionService.GetById(id)!=null) continue;
+        dropdown.Items.Clear();dropdown.Items.Add(new System.Web.UI.WebControls.ListItem("Stale selection",id.ToString()));panel.Visible=true;
+        type.GetMethod("btnViewResults_Click",flags).Invoke(page,new object[]{null,System.EventArgs.Empty});
+        Check(!panel.Visible && message.Text=="Election not found.","Soft-deleted stale selection must clear old results and stay inaccessible");
+    }
+}
+protected void Page_Load(object sender, System.EventArgs e) {
+    if(!Request.IsLocal || Request.QueryString["token"]!="__TOKEN__") { Response.StatusCode=404; return; }
+    Check(!ElectionArchiveService.AutomaticArchivingEnabled,"Read-only guard: archiving must stay paused");
+    Session[SecurityHelper.AdminLoggedIn]="true";
+    Session[SecurityHelper.AdminName]="Read-only results verification";
+    CheckPresentationEdges();
+    var elections=new List<object>();
+    foreach(DataRow option in CandidateService.GetElectionsForDropdown().Rows) {
+        int id=System.Convert.ToInt32(option["ElectionID"]);
+        Election election=ElectionService.GetById(id); if(election==null) continue;
+        bool archived=ElectionArchiveService.IsArchived(id);
+        int ballots=System.Convert.ToInt32(DatabaseHelper.ExecuteScalar("SELECT COUNT(*) FROM dbo.Votes WHERE ElectionID=@ID",DatabaseHelper.Parameter("@ID",id)));
+        object eligible=null, notVoted=null, turnout=null;
+        if(archived) {
+            DataTable archive=DatabaseHelper.GetDataTable("SELECT * FROM dbo.ElectionArchives WHERE ElectionID=@ID",DatabaseHelper.Parameter("@ID",id));
+            DataRow row=archive.Rows[0];
+            ballots=System.Convert.ToInt32(row["TotalVoted"]);
+            if(row["EligibilityCapturedAt"]!=System.DBNull.Value && row["TotalEligible"]!=System.DBNull.Value && row["TotalNotVoted"]!=System.DBNull.Value && row["ParticipationPercentage"]!=System.DBNull.Value) {
+                eligible=System.Convert.ToInt32(row["TotalEligible"]);notVoted=System.Convert.ToInt32(row["TotalNotVoted"]);turnout=System.Convert.ToDouble(row["ParticipationPercentage"]);
+            }
+        } else if(ElectionArchiveService.IsInstalled()) {
+            DataTable counts=DatabaseHelper.GetDataTable(@"SELECT e.EligibilityCapturedAt,
+                (SELECT COUNT(*) FROM dbo.ElectionEligibleStudents s WHERE s.ElectionID=e.ElectionID) AS Eligible,
+                (SELECT COUNT(*) FROM dbo.ElectionEligibleStudents s WHERE s.ElectionID=e.ElectionID AND NOT EXISTS(SELECT 1 FROM dbo.Votes v WHERE v.ElectionID=e.ElectionID AND v.StudentID=s.StudentID)) AS NotVoted,
+                (SELECT COUNT(*) FROM dbo.Votes v WHERE v.ElectionID=e.ElectionID AND NOT EXISTS(SELECT 1 FROM dbo.ElectionEligibleStudents s WHERE s.ElectionID=e.ElectionID AND s.StudentID=v.StudentID)) AS OutsideRoster
+                FROM dbo.Elections e WHERE e.ElectionID=@ID",DatabaseHelper.Parameter("@ID",id));
+            DataRow row=counts.Rows[0];
+            if(row["EligibilityCapturedAt"]!=System.DBNull.Value && (int)row["OutsideRoster"]==0) {
+                eligible=(int)row["Eligible"];notVoted=(int)row["NotVoted"];turnout=(int)eligible==0?0:ballots*100.0/(int)eligible;
+            }
+        }
+        string sql=archived?"SELECT PositionID,PositionName,CandidateID,CandidateName,PartyName,VoteCount FROM dbo.ElectionArchiveResults WHERE ElectionID=@ID ORDER BY SortOrder,PositionID,VoteCount DESC,CandidateName,CandidateID":
+            @"SELECT p.PositionID,p.PositionName,c.CandidateID,c.CandidateName,c.PartyName,COUNT(v.VoteID) AS VoteCount
+            FROM dbo.Positions p JOIN dbo.Candidates c ON c.PositionID=p.PositionID AND c.ElectionID=@ID
+            LEFT JOIN dbo.VoteDetails vd ON vd.CandidateID=c.CandidateID LEFT JOIN dbo.Votes v ON v.VoteID=vd.VoteID AND v.ElectionID=@ID
+            WHERE p.IsActive=1 GROUP BY p.PositionID,p.PositionName,p.SortOrder,c.CandidateID,c.CandidateName,c.PartyName ORDER BY p.SortOrder,p.PositionName,VoteCount DESC";
+        var results=new List<object>();
+        foreach(DataRow row in DatabaseHelper.GetDataTable(sql,DatabaseHelper.Parameter("@ID",id)).Rows)
+            results.Add(new {positionId=(int)row["PositionID"],positionName=System.Convert.ToString(row["PositionName"]),candidateId=(int)row["CandidateID"],name=System.Convert.ToString(row["CandidateName"]),party=System.Convert.ToString(row["PartyName"]),votes=System.Convert.ToInt32(row["VoteCount"])});
+        elections.Add(new {id=id,title=election.ElectionTitle,status=ElectionService.EffectiveStatus(election),archived=archived,ballots=ballots,eligible=eligible,notVoted=notVoted,turnout=turnout,results=results});
+    }
+    Election current=ElectionService.GetVotingElection();
+    Response.ContentType="application/json";
+    Response.Write(new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(new {edgeCasesPassed=true,currentTitle=current==null?"No active election":current.ElectionTitle,elections=elections}));
+}
+</script>

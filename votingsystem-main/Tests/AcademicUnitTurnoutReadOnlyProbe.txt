@@ -1,0 +1,40 @@
+<%@ Page Language="C#" %>
+<%@ Import Namespace="STIVotingSystem.Classes" %>
+<%@ Import Namespace="System.Data" %>
+<%@ Import Namespace="System.Globalization" %>
+<%@ Import Namespace="System.Collections.Generic" %>
+<script runat="server">
+int Scalar(string sql,int id) {return System.Convert.ToInt32(DatabaseHelper.ExecuteScalar(sql,DatabaseHelper.Parameter("@ID",id)));}
+protected void Page_Load(object sender,System.EventArgs e) {
+    if(!Request.IsLocal || Request.QueryString["token"]!="__TOKEN__") {Response.StatusCode=404;return;}
+    if(ElectionArchiveService.AutomaticArchivingEnabled) throw new System.Exception("Automatic archiving must stay paused for read-only tests");
+    Session[SecurityHelper.AdminLoggedIn]="true";Session[SecurityHelper.AdminName]="System Administrator";
+    Election current=ElectionService.GetVotingElection();int id=current==null?0:current.ElectionID;
+    bool captured=id>0&&ElectionArchiveService.IsInstalled()&&Scalar("SELECT COUNT(*) FROM dbo.Elections WHERE ElectionID=@ID AND EligibilityCapturedAt IS NOT NULL",id)>0;
+    string cohort=captured?"SELECT StudentID FROM dbo.ElectionEligibleStudents WHERE ElectionID=@ID":"SELECT StudentID FROM dbo.Students WHERE IsActive=1";
+    int eligible=id==0?0:Scalar("SELECT COUNT(*) FROM ("+cohort+") e",id);
+    int voted=id==0?0:Scalar("SELECT COUNT(*) FROM ("+cohort+") e WHERE EXISTS (SELECT 1 FROM dbo.Votes v WHERE v.ElectionID=@ID AND v.StudentID=e.StudentID)",id);
+    int open=0;foreach(Election election in ElectionService.GetAll())if(ElectionService.EffectiveStatus(election)==ElectionService.StatusOpen)open++;
+    int[] metrics=new[]{Scalar("SELECT COUNT(*) FROM dbo.Students",id),voted,eligible-voted,ElectionService.GetAll().Count,open,
+        Scalar("SELECT COUNT(*) FROM dbo.Candidates WHERE IsActive=1",id),Scalar("SELECT COUNT(*) FROM dbo.Positions WHERE IsActive=1",id)};
+    var programs=new Dictionary<string,int[]>(System.StringComparer.OrdinalIgnoreCase);
+    if(captured) {
+        // Independent per-student SELECT verification: count EXISTS once for
+        // each frozen eligibility record, then aggregate its historical Program.
+        DataTable students=DatabaseHelper.GetDataTable(@"SELECT s.Program,CASE WHEN EXISTS
+            (SELECT 1 FROM dbo.Votes v WHERE v.ElectionID=s.ElectionID AND v.StudentID=s.StudentID)
+            THEN 1 ELSE 0 END AS HasBallot FROM dbo.ElectionEligibleStudents s WHERE s.ElectionID=@ID",DatabaseHelper.Parameter("@ID",id));
+        foreach(DataRow row in students.Rows) {
+            string program=System.Convert.ToString(row["Program"]).Trim();int[] totals;
+            if(!programs.TryGetValue(program,out totals)) {totals=new int[2];programs.Add(program,totals);}
+            totals[0]++;totals[1]+=System.Convert.ToInt32(row["HasBallot"]);
+        }
+    }
+    var units=new List<object>();
+    foreach(var entry in programs) units.Add(new {program=entry.Key,eligible=entry.Value[0],voted=entry.Value[1],percent=(entry.Value[0]==0?0:entry.Value[1]*100.0/entry.Value[0]).ToString("0.0",CultureInfo.InvariantCulture)});
+    Response.ContentType="application/json";
+    Response.Write(new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(new {metrics=metrics,id=id,title=current==null?"No active election.":current.ElectionTitle,
+        status=current==null?"":ElectionService.EffectiveStatus(current),eligible=eligible,voted=voted,notVoted=eligible-voted,
+        percent=(eligible==0?0:voted*100.0/eligible).ToString("0.#",CultureInfo.InvariantCulture)+"%",captured=captured,units=units}));
+}
+</script>

@@ -1,0 +1,61 @@
+<%@ Page Language="C#" %>
+<%@ Import Namespace="STIVotingSystem.Classes" %>
+<%@ Import Namespace="System.Data" %>
+<%@ Import Namespace="System.Globalization" %>
+<%@ Import Namespace="System.Collections.Generic" %>
+<script runat="server">
+string DateValue(object value) { return value==System.DBNull.Value?"Unavailable":((System.DateTime)value).ToString("MMM dd, yyyy HH:mm:ss",CultureInfo.InvariantCulture); }
+string CountValue(object value) { return value==System.DBNull.Value?"Unavailable":System.Convert.ToInt32(value).ToString(CultureInfo.InvariantCulture); }
+void Check(bool value,string label) { if(!value) throw new System.Exception(label); }
+void CheckEdges() {
+    var rows=new DataTable();
+    rows.Columns.Add("CandidateID",typeof(int)); rows.Columns.Add("CandidateName",typeof(string));
+    rows.Columns.Add("VoteCount",typeof(int)); rows.Columns.Add("Outcome",typeof(string));
+    rows.Rows.Add(1,"Archived Alpha",4,"Tie");rows.Rows.Add(2,"Archived Beta",4,"Tie");rows.Rows.Add(3,"No Votes",0,"");
+    var group=new STIVotingSystem.Admin.ElectionArchives.ResultGroup {Rows=rows};
+    var method=typeof(STIVotingSystem.Admin.ElectionArchives).GetMethod("AddResultPresentation",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+    method.Invoke(null,new object[]{group});
+    Check(group.TotalText=="8" && (string)rows.Rows[0]["PercentText"]=="50.0" && (string)rows.Rows[1]["ResultLabel"]=="Tie","Tie shares/outcomes preserved");
+    Check((string)rows.Rows[2]["PercentText"]=="0.0" && (string)rows.Rows[2]["ResultLabel"]=="" && (string)rows.Rows[2]["HighlightClass"]=="","Zero votes do not produce a winner");
+    Check((string)rows.Rows[0]["Initials"]=="AA","Archived initials");
+    var other=rows.Clone();
+    // Strip presentation columns before exercising a second independent group.
+    foreach(string name in new[]{"Initials","PercentText","VotesText","ResultLabel","HighlightClass"}) other.Columns.Remove(name);
+    other.Rows.Add(10,"One Seat",3,"Winner");other.Rows.Add(11,"Other Candidate",2,"");
+    var next=new STIVotingSystem.Admin.ElectionArchives.ResultGroup {Rows=other};
+    method.Invoke(null,new object[]{next});
+    Check(next.TotalText=="5" && (string)other.Rows[0]["PercentText"]=="60.0" && (string)other.Rows[1]["PercentText"]=="40.0","Multiple-selection shares use position votes, not ballot count");
+    Check((string)other.Rows[0]["ResultLabel"]=="Winner","Saved winner outcome preserved");
+}
+protected void Page_Load(object sender,System.EventArgs e) {
+    if(!Request.IsLocal || Request.QueryString["token"]!="__TOKEN__") {Response.StatusCode=404;return;}
+    Check(!ElectionArchiveService.AutomaticArchivingEnabled,"Read-only guard: automatic archiving must stay paused");
+    Session[SecurityHelper.AdminLoggedIn]="true";Session[SecurityHelper.AdminName]="Read-only archive details verification";
+    CheckEdges();
+    var archives=new List<object>();
+    foreach(DataRow option in ElectionArchiveService.GetAll().Rows) {
+        int id=(int)option["ElectionID"];
+        DataRow row=DatabaseHelper.GetDataTable("SELECT * FROM dbo.ElectionArchives WHERE ElectionID=@ID",DatabaseHelper.Parameter("@ID",id)).Rows[0];
+        var results=new List<object>();
+        foreach(DataRow result in DatabaseHelper.GetDataTable("SELECT PositionID,PositionName,CandidateID,CandidateName,PartyName,VoteCount,Outcome FROM dbo.ElectionArchiveResults WHERE ElectionID=@ID ORDER BY SortOrder,PositionID,VoteCount DESC,CandidateName,CandidateID",DatabaseHelper.Parameter("@ID",id)).Rows)
+            results.Add(new {positionId=(int)result["PositionID"],positionName=System.Convert.ToString(result["PositionName"]),candidateId=(int)result["CandidateID"],name=System.Convert.ToString(result["CandidateName"]),party=System.Convert.ToString(result["PartyName"]),votes=(int)result["VoteCount"],outcome=System.Convert.ToString(result["Outcome"])});
+        var voters=new List<object>();var nonVoters=new List<object>();
+        foreach(DataRow student in DatabaseHelper.GetDataTable("SELECT StudentID,FullName,Program,YearLevel,HasVoted FROM dbo.ElectionArchiveParticipation WHERE ElectionID=@ID ORDER BY FullName,StudentID",DatabaseHelper.Parameter("@ID",id)).Rows) {
+            var item=new {id=System.Convert.ToString(student["StudentID"]),name=System.Convert.ToString(student["FullName"]),program=System.Convert.ToString(student["Program"]),year=System.Convert.ToString(student["YearLevel"])};
+            if((bool)student["HasVoted"]) voters.Add(item);else nonVoters.Add(item);
+        }
+        archives.Add(new {id=id,title=System.Convert.ToString(row["ElectionTitle"]),start=DateValue(row["StartDateTime"]),end=DateValue(row["EndDateTime"]),
+            original=System.Convert.ToString(row["OriginalStatus"]),final=System.Convert.ToString(row["FinalStatus"]),rule=System.Convert.ToString(row["ResultReleaseRule"]),
+            closed=DateValue(row["ClosedAt"]),closedBy=row["ClosedBy"]==System.DBNull.Value?"Unavailable":System.Convert.ToString(row["ClosedBy"]),reason=System.Convert.ToString(row["CloseReason"]),
+            archived=DateValue(row["ArchivedAtUtc"]),cutoff=DateValue(row["EligibilityCapturedAt"]),history=System.Convert.ToString(row["HistoryNote"]),
+            eligible=CountValue(row["TotalEligible"]),voted=CountValue(row["TotalVoted"]),notVoted=CountValue(row["TotalNotVoted"]),
+            participation=row["ParticipationPercentage"]==System.DBNull.Value?"Unavailable":System.Convert.ToDecimal(row["ParticipationPercentage"]).ToString("0.00",CultureInfo.InvariantCulture)+"%",
+            results=results,voters=voters,nonVoters=nonVoters});
+    }
+    var deleted=new List<int>();
+    foreach(DataRow row in DatabaseHelper.GetDataTable("SELECT ElectionID FROM dbo.ElectionArchives").Rows)
+        if(ElectionArchiveService.GetById((int)row["ElectionID"]).Rows.Count==0) deleted.Add((int)row["ElectionID"]);
+    Response.ContentType="application/json";
+    Response.Write(new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(new {edgeCasesPassed=true,archives=archives,deleted=deleted}));
+}
+</script>

@@ -1,0 +1,975 @@
+/* STI shared design system. Loaded before Style.css and Admin.css on every page.
+   --page-background controls Admin/Student application pages (#F5F8FF).
+   Home and both logins share the existing STI entry-page treatment below. */
+/* Reuse AdminTheme.css's exact local face for Student pages without loading
+   the Admin visual theme. The same URL is cached; no additional font is added. */
+@font-face {
+    font-family: "Inter Elections";
+    src: url("Fonts/InterVariable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --student-portal-font-family: "Inter Elections", Inter, "Segoe UI", Arial, sans-serif;
+    --page-background: #F5F8FF;
+    --color-white: #FFFFFF;
+    --card-background: var(--color-white);
+    --on-primary: var(--color-white);
+    --navy-blue: #14375E;
+    --navy-sidebar: #20395F;
+    --navy-deep: #102F52;
+    --entry-page-background: var(--navy-deep);
+    --entry-page-background-image: linear-gradient(90deg, rgba(16, 47, 82, 0.26), rgba(16, 47, 82, 0.12)), url("Images/sti-building-hd.png");
+    --entry-card-border: #D4DFED;
+    --entry-card-shadow: 0 4px 16px rgba(16, 47, 82, 0.1);
+    --modal-overlay-background: rgba(20, 55, 94, 0.40);
+    --modal-overlay-fallback: rgba(20, 55, 94, 0.55);
+    --modal-border: rgba(255, 255, 255, 0.45);
+    --modal-shadow: 0 12px 40px rgba(20, 55, 94, 0.25);
+    --primary-blue: #2F7BD8;
+    --primary-blue-hover: #2567B4;
+    --admin-primary-blue: var(--primary-blue);
+    --admin-primary-blue-hover: var(--primary-blue-hover);
+    --admin-primary-blue-active: var(--primary-blue-hover);
+    --text-color: #22303E;
+    --text-muted: #6C7686;
+    --text-secondary: #455D76;
+    --border-color: #DBE4EF;
+    --border-subtle: #D9DEE6;
+    --border-input: #C4CDD6;
+    --admin-border-color: #E4E9F2;
+    --admin-border-input: var(--border-input);
+    --admin-separator: #EEF1F6;
+    --surface-muted: #F7F9FC;
+    --surface-track: #EEF2F7;
+    --disabled-background: #6C7686;
+    --accent-gold: #E6CD70;
+    --shadow-card: 0 4px 16px rgba(20, 55, 94, 0.06);
+    --shadow-admin-card: 0 2px 10px rgba(32, 57, 95, 0.04);
+    --shadow-header: 0 6px 18px rgba(20, 55, 94, 0.16);
+    --shadow-nav: 0 2px 8px rgba(20, 55, 94, 0.05);
+    --shadow-sidebar: 0 12px 32px rgba(32, 57, 95, 0.18);
+    --shadow-sidebar-mobile: 0 8px 20px rgba(32, 57, 95, 0.14);
+    --shadow-stat: 0 3px 12px rgba(20, 55, 94, 0.06);
+    --shadow-primary-hover: 0 3px 10px rgba(37, 103, 180, 0.35);
+    --shadow-admin-primary-hover: 0 4px 12px rgba(75, 123, 236, 0.24);
+    --shadow-focus: 0 0 0 3px rgba(47, 123, 216, 0.15);
+    --shadow-admin-focus: 0 0 0 3px rgba(75, 123, 236, 0.16);
+    --font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    --font-body: 14px;
+    --font-label: 13px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --radius-control: 10px;
+    --radius-card: 16px;
+    --button-radius: var(--radius-control);
+    --error-background: #FDECEA;
+    --error-color: #A93226;
+    --error-border: #F5C6C0;
+    --error-focus: 0 0 0 3px rgba(169, 50, 38, 0.14);
+    --success-background: #EAFAF1;
+    --success-color: #1E8449;
+    --success-border: #B7E3CD;
+    --info-background: #EAF2FC;
+    --info-color: #1A5276;
+    --info-border: #BCD7F0;
+    --warning-background: #FFF8E6;
+    --warning-color: #805B12;
+    --warning-border: #EADCA7;
+}
+
+/* Shared components: keep these out of page-specific stylesheets. */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-body);
+    line-height: 1.5;
+    color: var(--text-color);
+    background: var(--page-background);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Component display rules must never reveal hidden validation/modal content. */
+[hidden] {
+    display: none !important;
+}
+
+.card {
+    min-width: 0;
+    padding: var(--space-6);
+    margin-bottom: var(--space-5);
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.card-title, .page-title, .section-title {
+    color: var(--navy-blue);
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.card-title {
+    font-size: 18px;
+    margin-bottom: var(--space-4);
+}
+
+.page-title {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+h2, .section-title {
+    color: var(--navy-blue);
+    margin: var(--space-6) 0 var(--space-3);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+h3 {
+    color: var(--navy-blue);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+label, .form-label {
+    display: block;
+    margin: 14px 0 6px;
+    color: var(--text-color);
+    font-size: var(--font-label);
+    font-weight: 600;
+}
+
+input[type="text"], input[type="password"], input[type="datetime-local"],
+input[type="number"], input[type="search"], input[type="email"],
+input[type="file"], textarea, select, .form-control {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--border-input);
+    border-radius: var(--radius-control);
+    font: inherit;
+    background: var(--card-background);
+    color: var(--text-color);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input[type="file"] {
+    padding: 8px 10px;
+    background: var(--surface-muted);
+}
+
+.form-control:focus, input[type="text"]:focus, input[type="password"]:focus,
+input[type="datetime-local"]:focus, input[type="number"]:focus,
+input[type="search"]:focus, input[type="email"]:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: var(--shadow-focus);
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--text-muted);
+}
+
+input[type="checkbox"], input[type="radio"] {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin-right: var(--space-2);
+    accent-color: var(--primary-blue);
+    vertical-align: middle;
+}
+
+.field, .form-row {
+    min-width: 0;
+}
+
+.field > label {
+    margin: 0 0 6px;
+}
+
+.form-row {
+    margin: var(--space-4) 0 var(--space-2);
+}
+
+.form-row label {
+    display: inline;
+    margin: 0;
+    font-weight: 500;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+}
+
+.btn, .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 22px;
+    background: var(--button-background, var(--primary-blue));
+    color: var(--on-primary);
+    border: 1px solid var(--button-background, var(--primary-blue));
+    border-radius: var(--button-radius);
+    font: 600 14px/1.4 var(--font-family);
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover, .btn-primary:hover {
+    background: var(--button-hover-background, var(--primary-blue-hover));
+    border-color: var(--button-hover-background, var(--primary-blue-hover));
+    box-shadow: var(--button-hover-shadow, var(--shadow-primary-hover));
+}
+
+.btn:active, .btn-primary:active {
+    box-shadow: none;
+}
+
+.btn-secondary {
+    --button-background: #EEF2F8;
+    --button-hover-background: #E3EAF5;
+    --button-hover-shadow: none;
+    color: var(--navy-blue);
+}
+
+.btn-success {
+    --button-background: #1E8449;
+    --button-hover-background: #196F3D;
+}
+
+.btn-warning {
+    --button-background: #805B12;
+    --button-hover-background: #67490E;
+}
+
+.btn-danger {
+    --button-background: #A93226;
+    --button-hover-background: #922B21;
+}
+
+.btn-sm {
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+.btn-lg {
+    padding: 14px 26px;
+    font-size: 15px;
+}
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+.btn:disabled, .btn:disabled:hover, .btn[aria-disabled="true"] {
+    background: var(--disabled-background);
+    border-color: var(--disabled-background);
+    color: var(--on-primary);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 3px;
+}
+
+.message:focus {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 3px;
+}
+
+/* ASP.NET Label renders a span. Block flow reserves its padded height and
+   prevents long server messages from painting over adjacent fields. */
+.message, .validation-message {
+    display: block;
+    position: static;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    margin: var(--space-4) 0;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--info-border);
+    border-radius: var(--radius-control);
+    background: var(--info-background);
+    color: var(--info-color);
+    font-size: var(--font-body);
+    font-weight: 400;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.message-error, .validation-message {
+    background: var(--error-background);
+    color: var(--error-color);
+    border-color: var(--error-border);
+}
+
+.message-success {
+    background: var(--success-background);
+    color: var(--success-color);
+    border-color: var(--success-border);
+}
+
+.message-info {
+    background: var(--info-background);
+    color: var(--info-color);
+    border-color: var(--info-border);
+}
+
+.message-warning {
+    background: var(--warning-background);
+    color: var(--warning-color);
+    border-color: var(--warning-border);
+}
+
+.message:first-child, .validation-message:first-child {
+    margin-top: 0;
+}
+
+.message ul, .validation-message ul {
+    margin-top: var(--space-2);
+    padding-left: var(--space-5);
+}
+
+.message li + li {
+    margin-top: var(--space-1);
+}
+
+.validation-message {
+    margin-top: var(--space-2);
+}
+
+.field-error, .form-control.field-error:focus,
+.form-control[aria-invalid="true"], .form-control[aria-invalid="true"]:focus {
+    border-color: var(--error-color);
+    box-shadow: var(--error-focus);
+}
+
+.field-hint, .hint, .muted {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.field-hint {
+    display: block;
+    margin-top: 6px;
+}
+
+.section-gap {
+    margin-top: var(--space-4);
+}
+
+.meta-box {
+    min-width: 0;
+    background: var(--surface-muted);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    padding: var(--space-4);
+    margin-bottom: var(--space-4);
+    font-size: var(--font-body);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.table-wrap {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    margin-top: var(--space-4);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-control);
+    -webkit-overflow-scrolling: touch;
+}
+
+table.grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+table.grid th, table.grid td {
+    padding: var(--space-3) 14px;
+    text-align: left;
+    vertical-align: middle;
+    border: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    overflow-wrap: anywhere;
+}
+
+table.grid th {
+    background: var(--surface-muted);
+    color: var(--navy-blue);
+    font-weight: 700;
+}
+
+table.grid tr:nth-child(even) {
+    background: #FAFBFD;
+}
+
+@media (max-width: 768px) {
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions > .btn {
+        width: 100%;
+    }
+}
+
+/* Retain the Dashboard's existing component palette without duplicating it
+   in the layout stylesheet. Other Admin pages retain their existing variants. */
+.admin-dashboard {
+    --dashboard-border: #D8E3F1;
+    --dashboard-heading: var(--navy-blue);
+    --dashboard-text: var(--text-secondary);
+    --dashboard-surface: var(--card-background);
+    --dashboard-panel-shadow: var(--shadow-card);
+    --dashboard-separator: #E7EDF7;
+    --dashboard-section-accent: var(--accent-gold);
+    --dashboard-active-nav: var(--navy-deep);
+    --dashboard-active-text: var(--on-primary);
+    --dashboard-track: #EDF3FC;
+    --dashboard-progress: #2F6FBD;
+}
+
+/* Home and both logins use the same header, white cards and entry palette.
+   All other Admin/Student pages retain the Dashboard's pale background. */
+body.welcome-page,
+body.campus-login-page {
+    --header-background: var(--navy-deep);
+    --header-divider: #FFE08A;
+    --header-shadow: 0 6px 18px rgba(16, 47, 82, 0.16), inset 0 -2px 0 rgba(255, 218, 68, 0.65);
+}
+
+body.campus-login-page {
+    --auth-card-border: var(--entry-card-border);
+    --auth-card-backdrop: none;
+    --auth-card-shadow: var(--entry-card-shadow);
+}
+
+.welcome-actions,
+body.campus-login-page {
+    --button-radius: 999px;
+    --button-background: var(--navy-deep);
+    --button-hover-background: #1D4B7C;
+    --button-hover-shadow: 0 3px 10px rgba(16, 47, 82, 0.28);
+}
+
+body.login-role-student {
+    --button-background: var(--primary-blue);
+    --button-hover-background: var(--primary-blue-hover);
+    --button-hover-shadow: var(--shadow-primary-hover);
+}
+
+body.login-role-admin {
+    --button-background: var(--navy-blue);
+}
+
+/* Student typography only, mapped to Admin Dashboard / Manage Positions roles.
+   Keep all existing colors, geometry, backgrounds and interaction rules intact.
+   Specificity retains these roles when the layout stylesheet loads afterward. */
+body.student-portal {
+    --font-family: var(--student-portal-font-family);
+    --font-body: 13px;
+    --font-label: 12px;
+    font-family: var(--font-family);
+    font-size: var(--font-body);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.student-portal :is(.page-title, .card > .card-title) {
+    font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: 0;
+}
+.student-portal :is(.page-description, .welcome-lead) {
+    font-size: 14px; font-weight: 400; line-height: 21px; letter-spacing: normal;
+}
+.student-portal :is(h2, .section-title) {
+    font-size: 14px; font-weight: 600; line-height: 20px; letter-spacing: -0.025em;
+}
+.student-portal .position-block h3 {
+    font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: 0;
+}
+.student-portal .app-header-title {
+    font-size: 15px; font-weight: 700; line-height: 1.2; letter-spacing: 0.14em;
+}
+.student-portal .pill-nav .pill {
+    font-size: 13px; font-weight: 500; line-height: 1.35; letter-spacing: normal;
+}
+.student-portal :is(label, .form-label) {
+    font-size: 12px; font-weight: 500; line-height: 18px; letter-spacing: normal;
+}
+.student-portal :is(.form-control, input[type="file"], textarea, select) {
+    font-family: var(--font-family); font-size: 12px; font-weight: 400;
+    line-height: 18px; letter-spacing: normal;
+}
+.student-portal .btn {
+    font: 500 14px/1.4 var(--font-family); letter-spacing: -0.01em;
+}
+.student-portal :is(.muted, .meta-box, .info-item .info-value),
+.student-portal.student-information-page .student-voting-reminder {
+    font-size: 13px; font-weight: 400; line-height: 18px; letter-spacing: normal;
+}
+.student-portal :is(.meta-box strong, .info-item .info-label, .student-status-item) {
+    font-size: 11px; font-weight: 500; line-height: 16px; letter-spacing: 0.03em;
+}
+.student-portal :is(.badge, .student-status-item .student-status) {
+    font-size: 11px; font-weight: 600; line-height: 16px; letter-spacing: 0.03em;
+}
+.student-portal :is(.hint, .field-hint),
+.student-portal .position-block .hint {
+    font-size: 11px; font-weight: 400; line-height: 1.6; letter-spacing: normal;
+}
+.student-portal :is(.message, .validation-message) {
+    font-family: var(--font-family); font-size: 12px; font-weight: 400;
+    line-height: 18px; letter-spacing: normal;
+}
+.student-portal .candidate-option .cand-name {
+    font-size: 14px; font-weight: 600; line-height: 20px; letter-spacing: -0.025em;
+}
+.student-portal .candidate-option .cand-meta {
+    font: 400 11px/1.5 "Consolas", monospace; letter-spacing: normal;
+}
+.student-portal table.grid {
+    font-size: 12px; font-weight: 400; line-height: 1.55; letter-spacing: normal;
+}
+.student-portal table.grid th {
+    font-size: 10px; font-weight: 500; line-height: 1.4; letter-spacing: 0.055em;
+}
+.student-portal table.grid .btn {
+    font: 400 12px/16px var(--font-family); letter-spacing: normal;
+}
+.student-portal .stat-box .stat-value {
+    font-size: 32px; font-weight: 700; line-height: 1.15; letter-spacing: -0.035em;
+}
+.student-portal .stat-box .stat-label {
+    font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: 0.04em;
+}
+
+/* The Home-hosted Student form uses the same title role as the standalone form.
+   The role picker, Admin login and landing-page background are not restyled. */
+#loginDialog:has(#loginFormFrame[src*="/Student/Login.aspx"]) {
+    --font-family: var(--student-portal-font-family);
+    font-family: var(--font-family);
+}
+.student-portal .login-modal .modal-title,
+#loginDialog:has(#loginFormFrame[src*="/Student/Login.aspx"]) .modal-title {
+    font-family: var(--font-family); font-size: 19px; font-weight: 600;
+    line-height: 1.3; letter-spacing: -0.025em;
+}
+
+@media (max-width: 1199px) {
+    .student-portal .app-header-title { font-size: 13.5px; }
+    .student-portal .pill-nav .pill { font-size: 12.5px; }
+}
+@media (max-width: 767px) {
+    .student-portal :is(.page-title, .card > .card-title) { font-size: 28px; }
+    .student-portal .position-block h3 { font-size: 18px; line-height: 25px; }
+    .student-portal .app-header-title { font-size: 13px; letter-spacing: 0.1em; }
+    .student-portal .pill-nav .pill { font-size: 13px; }
+    .student-portal .stat-box .stat-value { font-size: 28px; }
+    .student-portal .stat-box .stat-label { font-size: 10px; }
+    .student-portal table.grid .btn { font-size: 11px; }
+}
+
+/* Login colors only: reuse AdminTheme.css's palette without applying its
+   typography, sizing or corner radii. Scope tokens to the dialog so the campus
+   photo, Welcome content, header and overlay keep their existing treatment. */
+.login-modal {
+    --admin-navy: #08152D;
+    --admin-navy-hover: #172944;
+    --admin-lavender: #E5E3FA;
+    --admin-lavender-hover: #D9D6F4;
+    --admin-surface-tint: #F2F1FF;
+    --admin-muted: #686877;
+    --admin-type-muted: #484c55;
+    --admin-border-color: #E9E6F0;
+    --admin-border-input: #D9D6E4;
+    --navy-blue: var(--admin-navy);
+    --primary-blue: var(--admin-navy);
+    --primary-blue-hover: var(--admin-navy-hover);
+    --card-background: #FFFFFF;
+    --text-color: var(--admin-navy);
+    --text-muted: var(--admin-muted);
+    --text-secondary: #535361;
+    --border-input: var(--admin-border-input);
+    --shadow-focus: 0 0 0 3px rgba(8, 21, 45, 0.09);
+    --button-background: var(--admin-navy);
+    --button-hover-background: var(--admin-navy-hover);
+    --button-hover-shadow: none;
+    --error-background: #FCE8E8;
+    --error-color: #B91C1C;
+    --error-border: #FCE8E8;
+    --error-focus: 0 0 0 3px rgba(185, 28, 28, 0.14);
+    --info-background: var(--admin-surface-tint);
+    --info-color: #4A4771;
+    --info-border: var(--admin-lavender);
+    color: var(--text-color);
+}
+.modal-overlay .login-modal {
+    background-color: var(--card-background);
+    border-color: var(--admin-border-color);
+    box-shadow: 0 12px 40px rgba(8, 21, 45, 0.2);
+}
+.login-modal .modal-title { color: var(--admin-navy); }
+.login-modal :is(label, .form-label) { color: #454553; }
+.login-modal :is(.muted, .field-hint) { color: var(--admin-type-muted); }
+.login-modal .login-fallback { color: var(--admin-navy); }
+.login-modal .modal-close {
+    color: var(--admin-navy);
+    background-color: var(--admin-surface-tint);
+}
+.login-modal .modal-close:hover { background-color: var(--admin-lavender); }
+.login-modal .btn-secondary {
+    --button-background: var(--admin-lavender);
+    --button-hover-background: var(--admin-lavender-hover);
+    color: var(--admin-navy);
+}
+.login-modal .login-choice-student {
+    color: var(--admin-navy);
+    background-color: var(--admin-lavender);
+    border-color: var(--admin-lavender);
+    box-shadow: 0 2px 8px rgba(8, 21, 45, 0.06);
+}
+.login-modal .login-choice-student:is(:hover, :active) {
+    background-color: var(--admin-lavender-hover);
+    border-color: var(--admin-lavender-hover);
+    box-shadow: none;
+}
+.login-modal .login-choice-admin {
+    background-color: var(--admin-navy);
+    border-color: var(--admin-navy);
+    box-shadow: 0 4px 14px rgba(8, 21, 45, 0.2);
+}
+.login-modal .login-choice-admin:is(:hover, :active) {
+    background-color: var(--admin-navy-hover);
+    border-color: var(--admin-navy-hover);
+    box-shadow: none;
+}
+
+/* Shared presentation-only motion. No submit/navigation waits or hidden defaults:
+   without JavaScript every page and its server-rendered values remain visible. */
+:root {
+    --motion-fast: 180ms;
+    --motion-normal: 280ms;
+    --motion-ease: cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+@keyframes sti-page-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes sti-card-enter {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes sti-modal-enter {
+    from { opacity: 0; transform: translateY(10px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes sti-live-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+@keyframes sti-check-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+@keyframes sti-progress-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+@keyframes sti-sheen-sweep {
+    0%, 55% { transform: translateX(-120%); }
+    75%, 100% { transform: translateX(120%); }
+}
+@keyframes sti-orb-drift {
+    from { background-position: 0% 0%; }
+    to { background-position: 100% 100%; }
+}
+@keyframes sti-logo-float {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-3px) rotate(-1deg); }
+}
+@keyframes sti-text-shine {
+    to { background-position: 200% center; }
+}
+@keyframes sti-focus-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(47, 123, 216, 0.35); }
+    100% { box-shadow: 0 0 0 7px rgba(47, 123, 216, 0); }
+}
+@keyframes sti-shimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}
+@keyframes sti-check-pop {
+    0% { transform: scale(0.4); opacity: 0; }
+    70% { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+@keyframes sti-confetti-fall {
+    0% { transform: translate3d(0, -10vh, 0) rotate(0); opacity: 1; }
+    100% { transform: translate3d(var(--confetti-drift, 0px), 110vh, 0) rotate(var(--confetti-spin, 360deg)); opacity: 0; }
+}
+
+/* The existing server-side CanVote/archived check owns the enabled state. */
+.admin-dashboard-page .dashboard-live-tally:not(:disabled):not([aria-disabled="true"])::before {
+    content: "";
+    flex: 0 0 6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success-color);
+}
+.vote-success-check {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-right: 6px;
+    vertical-align: middle;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Added only once per document by UIMotion.js, never on an AJAX refresh. */
+    .motion-page-enter { animation: sti-page-enter var(--motion-normal) var(--motion-ease); }
+    .motion-card-enter { animation: sti-card-enter 220ms var(--motion-ease) var(--motion-delay, 0ms) backwards; }
+
+    .modal-overlay.open,
+    .student-modal-overlay.open,
+    dialog.student-modal[open]::backdrop {
+        animation: sti-page-enter var(--motion-fast) ease-out;
+    }
+    .modal-overlay.open > .login-modal,
+    .student-modal-overlay.open > .student-modal,
+    dialog.student-modal[open] {
+        animation: sti-modal-enter 220ms var(--motion-ease);
+    }
+    .login-embedded .modal-overlay.open > .login-modal { animation: none; }
+    #loginFormHost:not([hidden]),
+    .login-form-frame:not([hidden]) { animation: sti-page-enter var(--motion-fast) ease-out; }
+
+    body .btn, body .btn-primary,
+    body .pill-nav .pill,
+    body :is(.position-tool, .student-modal-close, .modal-close, .login-choice),
+    .student-portal .candidate-option,
+    body :is(.position-card, .candidate-card, a.card, button.card) {
+        transition: background-color var(--motion-fast) ease,
+            border-color var(--motion-fast) ease, color var(--motion-fast) ease,
+            box-shadow var(--motion-fast) ease, transform var(--motion-fast) var(--motion-ease);
+    }
+    body .pill-nav .pill:active { transform: translateX(1px); }
+    body .btn:not(:disabled):not([aria-disabled="true"]):active { transform: translateY(1px); }
+
+    @media (hover: hover) and (pointer: fine) {
+        body .pill-nav .pill:not(.active):hover { transform: translateX(2px); }
+        body :is(.position-card, .candidate-card, a.card, button.card):hover,
+        .student-portal .candidate-option:hover { transform: translateY(-4px); }
+    }
+    .admin-dashboard-page .dashboard-live-tally:not(:disabled):not([aria-disabled="true"])::before {
+        animation: sti-live-pulse 2s ease-in-out infinite;
+    }
+    .vote-success-check path {
+        stroke-dasharray: 1;
+        animation: sti-check-draw 300ms var(--motion-ease);
+    }
+    .motion-progress-enter::-webkit-progress-value {
+        transform-origin: left center;
+        animation: sti-progress-grow 300ms var(--motion-ease);
+    }
+    .motion-progress-enter::-moz-progress-bar {
+        transform-origin: left center;
+        animation: sti-progress-grow 300ms var(--motion-ease);
+    }
+
+    .welcome-page::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+            radial-gradient(620px circle at 15% 20%, rgba(47, 123, 216, 0.32), transparent 60%),
+            radial-gradient(520px circle at 85% 78%, rgba(230, 205, 112, 0.26), transparent 62%);
+        background-size: 200% 200%;
+        animation: sti-orb-drift 22s ease-in-out infinite alternate;
+    }
+
+    body .app-header {
+        position: relative;
+        overflow: hidden;
+    }
+    body .app-header::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.16) 45%, rgba(255, 255, 255, 0.04) 55%, transparent 80%);
+        animation: sti-sheen-sweep 6.5s ease-in-out infinite;
+    }
+    body .app-logo {
+        transform-origin: center;
+        animation: sti-logo-float 5.5s ease-in-out infinite;
+    }
+
+    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+        body .welcome-title {
+            background: linear-gradient(90deg, #14375E 0%, #2F7BD8 35%, #E6CD70 55%, #2F7BD8 75%, #14375E 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: sti-text-shine 7s linear infinite;
+        }
+    }
+
+    body :is(.card, .stat-box, .position-block, .candidate-option, .feature-card) {
+        transition: transform 0.25s var(--motion-ease), box-shadow 0.25s ease,
+            border-color 0.25s ease, background-color 0.25s ease;
+    }
+    body .feature-icon {
+        transition: transform 0.25s var(--motion-ease), box-shadow 0.25s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+        body .card:hover,
+        body .stat-box:hover,
+        body .position-block:hover,
+        body .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(20, 55, 94, 0.16);
+        }
+        body .feature-card:hover .feature-icon {
+            transform: translateY(-4px) rotate(-5deg) scale(1.06);
+            box-shadow: 0 6px 16px rgba(47, 123, 216, 0.24);
+        }
+    }
+
+    body .progress-fill {
+        position: relative;
+        overflow: hidden;
+    }
+    body .progress-fill::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+        transform: translateX(-100%);
+        animation: sti-shimmer 2.6s ease-in-out infinite;
+    }
+
+    body .pill-nav .pill {
+        position: relative;
+    }
+    body .pill-nav .pill::after {
+        content: "";
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        bottom: 6px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.28s var(--motion-ease);
+    }
+    body .pill-nav .pill:hover::after,
+    body .pill-nav .pill.active::after {
+        transform: scaleX(1);
+    }
+
+    body input[type="text"]:focus,
+    body input[type="password"]:focus,
+    body input[type="number"]:focus,
+    body input[type="search"]:focus,
+    body input[type="email"]:focus,
+    body select:focus,
+    body textarea:focus {
+        animation: sti-focus-pulse 0.9s ease-out;
+    }
+
+    .vote-success-check {
+        animation: sti-check-pop 0.65s var(--motion-ease) both;
+    }
+}
+
+.sti-confetti-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    overflow: hidden;
+    pointer-events: none;
+}
+.sti-confetti {
+    position: absolute;
+    top: -14px;
+    width: 8px;
+    height: 14px;
+    border-radius: 2px;
+    opacity: 0.95;
+    animation-name: sti-confetti-fall;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+    animation-fill-mode: forwards;
+}
+
+/* Native :checked is the source of truth, including radio swaps, Back/Edit and
+   the existing programmatic Skip/Clear action. No extra selection state. */
+.student-portal .candidate-option:has(input:checked) {
+    border-color: var(--primary-blue);
+    background: var(--surface-muted);
+    box-shadow: inset 0 0 0 1px var(--primary-blue);
+}
+
+@media (prefers-reduced-motion: reduce), print {
+    /* Also cover existing page-local transitions and any in-flight animations. */
+    body *, body *::before, body *::after, body dialog::backdrop {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

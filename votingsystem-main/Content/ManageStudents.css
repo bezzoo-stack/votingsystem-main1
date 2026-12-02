@@ -1,0 +1,83 @@
+/* Statistics only: shared admin fonts, header, registry and forms stay intact.
+   Manage Students reference: white 110px cards, 16px insets/gaps, 6px bars.
+   Three supported registry metrics replace unsupported SIS/census claims. */
+.admin-manage-students .student-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0 0 24px;
+}
+.admin-manage-students .student-stat {
+    --student-stat-accent: #000f22;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 110px;
+    padding: 16px;
+    background: #fff;
+    border: 0;
+    border-radius: 3px;
+    box-shadow: 0 1px 2px #191c4510;
+}
+.admin-manage-students .student-stat-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 18px;
+}
+/* position-metric supplies the unchanged Manage Positions label/value type. */
+.admin-manage-students .student-stat h2 { margin: 0; }
+.admin-manage-students .student-stat-icon {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    color: #a1c3ff;
+    background: transparent;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.admin-manage-students .student-stat-value {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-top: 8px;
+}
+.admin-manage-students .student-stat-value strong { color: var(--admin-type-ink); }
+.admin-manage-students .student-stat-share {
+    color: var(--admin-type-metric-label);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: .03em;
+}
+.admin-manage-students .student-stat-track {
+    height: 6px;
+    margin-top: 10px;
+    overflow: hidden;
+    background: #e2e7ff;
+    border-radius: 99px;
+}
+.admin-manage-students .student-stat-track span {
+    display: block;
+    height: 100%;
+    background: var(--student-stat-accent);
+    border-radius: inherit;
+}
+.admin-manage-students .student-stat-active { --student-stat-accent: #009e6d; }
+.admin-manage-students .student-stat-active .student-stat-icon,
+.admin-manage-students .student-stat-active .student-stat-share { color: #009e6d; }
+.admin-manage-students .student-stat-inactive { --student-stat-accent: #74777e; }
+.admin-manage-students .student-stat-inactive .student-stat-icon { color: #74777e; }
+@media (min-width: 768px) and (max-width: 1099px) {
+    .admin-manage-students .student-statistics { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+    .admin-manage-students .student-statistics { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .admin-manage-students .student-stat h2 { font-size: 10px; }
+    .admin-manage-students .student-stat strong { font-size: 28px; }
+}

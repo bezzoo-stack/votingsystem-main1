@@ -1,0 +1,76 @@
+/* Results workspace geometry only. Typography comes from AdminTheme.css and
+   existing Positions/Results roles; shared navigation and controls are untouched. */
+.admin-results .results-election-summary,
+.admin-results .result-stat,
+.admin-results .admin-main .result-position {
+    min-width: 0;
+    background: #fff;
+    border: 0;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px #191c4510;
+}
+.admin-results .results-election-summary { margin: 24px 0; padding: 24px; }
+.admin-results .results-election-summary h2 { margin: 8px 0 4px; }
+.admin-results .results-election-summary .eligibility-note { margin: 10px 0 0; }
+.admin-results .results-statistics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0 0 28px; }
+.admin-results .result-stat { display: grid; grid-template-rows: 42px 37px auto; gap: 8px; align-items: start; padding: 16px; min-height: 146px; box-sizing: border-box; }
+.admin-results .result-stat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.admin-results .result-stat h2 { margin: 0; }
+.admin-results .result-stat > strong { display: block; margin: 0; overflow-wrap: anywhere; }
+.admin-results .result-stat > p { margin: 0; }
+/* Unknown is a metadata state, not a fabricated numerical metric. */
+.admin-results .result-stat > .result-stat-unavailable { font: 600 14px/20px var(--font-family); letter-spacing: -.025em; }
+.admin-results .result-icon { display: inline-block; flex: 0 0 16px; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: #0b2642; }
+.admin-results .result-turnout-track { align-self: center; height: 8px; border-radius: 99px; background: #e2e7ff; overflow: hidden; }
+.admin-results .result-turnout-track span { display: block; height: 100%; background: #feb320; border-radius: inherit; }
+/* Compact tally geometry; metric cards and all typography remain unchanged. */
+.admin-results .results-position-list { display: grid; gap: 12px; }
+.admin-results .admin-main .result-position { margin: 0; padding: 16px; }
+.admin-results .result-position-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.admin-results .result-position-number { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; color: #fff; background: #0b2642; border-radius: 12px; }
+.admin-results .result-position-heading { min-width: 0; }
+.admin-results .admin-main .result-position h3 { margin: 0; padding: 0; border: 0; }
+.admin-results .result-position-heading p { margin: 2px 0 0; }
+.admin-results .result-position-total { flex: 0 0 auto; margin-left: auto; padding: 4px 16px; background: #f2f3ff; }
+.admin-results .result-position-total b { color: var(--admin-type-ink); }
+.admin-results .result-candidates { display: grid; gap: 12px; }
+.admin-results .result-candidate { min-width: 0; padding: 6px 12px; border-radius: 2px; background: #fff; }
+.admin-results .result-candidate-leading { background: #f2f3ff; }
+.admin-results .result-candidate-main { display: flex; align-items: center; gap: 12px; min-width: 0; margin-bottom: 4px; }
+.admin-results .result-photo { position: relative; display: flex; flex: 0 0 40px; align-items: center; justify-content: center; width: 40px; height: 40px; overflow: hidden; border-radius: 2px; background: #e2e7ff; color: #0b2642; }
+.admin-results .result-candidate-leading .result-photo { background: #0b2642; color: #fff; }
+.admin-results .result-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.admin-results .result-identity { flex: 1 1 auto; min-width: 0; }
+.admin-results .result-name-line { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.admin-results .result-name-line h4 { margin: 0; }
+.admin-results .result-party { margin: 0; overflow-wrap: anywhere; }
+.admin-results .admin-main .result-outcome { padding: 0 4px; border-radius: 1px; color: #503600; background: #ffddae; }
+.admin-results .result-vote-metrics { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-end; margin-left: auto; }
+.admin-results .result-vote-metrics strong { color: #43474d; }
+.admin-results .result-candidate-leading .result-vote-metrics strong { color: var(--admin-type-ink); }
+.admin-results .result-vote-metrics .turnout-caption { white-space: nowrap; }
+.admin-results .result-vote-track { width: 100%; height: 8px; overflow: hidden; border-radius: 99px; background: #e2e7ff; }
+.admin-results .result-vote-track span { display: block; height: 100%; border-radius: inherit; background: #d8e0ff; }
+.admin-results .result-candidate-leading .result-vote-track span { background: #0b2642; }
+.admin-results .results-summary { margin-top: 24px; border: 0; border-radius: 8px; box-shadow: 0 1px 2px #191c4510; }
+.admin-results [hidden] { display: none !important; }
+@media (max-width: 1099px) and (min-width: 768px) {
+    .admin-results .result-stat { padding: 12px; }
+    .admin-results .result-stat-head { gap: 4px; }
+    .admin-results .result-position-head { flex-wrap: wrap; }
+    .admin-results .result-position-total { margin-left: 36px; }
+}
+@media (max-width: 767px) {
+    .admin-results .results-statistics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .admin-results .results-election-summary { padding: 18px; }
+    .admin-results .admin-main .result-position { padding: 14px; }
+    .admin-results .result-position-head { flex-wrap: wrap; align-items: flex-start; }
+    .admin-results .result-position-heading { flex: 1 1 0; }
+    .admin-results .result-position-total { flex-basis: calc(100% - 36px); margin-left: 36px; padding: 4px 8px; box-sizing: border-box; }
+    .admin-results .result-candidate { padding: 6px 10px; }
+    .admin-results .result-candidate-main { gap: 6px; flex-wrap: wrap; }
+    .admin-results .result-photo { width: 40px; height: 40px; flex-basis: 40px; }
+    .admin-results .result-identity { flex: 1 1 calc(100% - 50px); }
+    .admin-results .result-vote-metrics { flex-direction: row; align-items: baseline; gap: 10px; }
+    .admin-results .result-stat > .result-stat-unavailable { font-size: 12px; }
+}
